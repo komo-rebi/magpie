@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/*
+ * 配色语言（2026-11-23 重设计，融合两套用户认可的风格）：
+ *   亮色 = fleet-panel 亮色 SaaS 风（#f6f7fa 底 + 白卡 + 紫青渐变主色 + 氛围光晕）
+ *   暗色 = 贾维斯 Gateway Console 暗色科技风（#12151b 炭蓝底 + 薄荷绿主色 #63e2b7）
+ */
+
+/* 2026-11-25 用户反馈「白卡与底色混、线看不清」：底色压深一档 + 边框加深两档（原来 #eceef2 对白卡对比不足） */
+:root {
+  /* 对比度实测：白卡/#e9edf4 底 = 1.17；边框 #bcc8d8 对白卡 = 1.7（原 #eceef2 仅 1.07/1.2，肉眼糊） */
+  --ui-bg: #e9edf4;
+  --ui-bg-muted: #dfe5ee;
+  --ui-bg-elevated: #ffffff;
+  --ui-bg-accented: #d3dae6;
+  --ui-border: #bcc8d8;
+  --ui-border-muted: #d3dae6;
+  --ui-border-accented: #9fb0c6;
+  --ui-text: #141922;
+  --ui-text-muted: #5b6675;
+  --ui-text-dimmed: #8b95a5;
+}
+
+/*
+ * 表格与分隔线：组件里写死的 border-gray-100/divide-gray-100 太淡（对白卡对比 ~1.06，肉眼看不见），
+ * 统一改走边框 token；表头补一层淡灰底，行与行才有「一眼分得开」的界线（2026-11-25 用户反馈）
+ */
+:root:not(.dark) table tbody tr,
+:root:not(.dark) table thead tr,
+:root:not(.dark) .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+:root:not(.dark) .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--ui-border-muted);
+}
+:root:not(.dark) table thead tr {
+  background-color: var(--ui-bg-muted);
+}
+:root:not(.dark) table th {
+  color: var(--ui-text-muted);
+  font-weight: 600;
+}
+
+/*
+ * 白卡语义：Nuxt UI 的 --ui-bg 被当作「卡片表面」（官方亮色默认纯白），本控制台把它用作页面灰底，
+ * 导致 UCard 的 bg-default 与页面同色 → 卡片和背景混一坨（2026-11-25 用户两次反馈「看不清框」）。
+ * 解法：卡片统一走 .surface-card（纯白 + token 边框 + 投影），页面灰底留给页面。
+ */
+.surface-card {
+  background-color: var(--ui-bg-elevated) !important;
+  /* ring 用 box-shadow 实现（Tailwind v4），被下面的 shadow 覆盖后就没了 → 用 1px 外描边补回边框 */
+  box-shadow:
+    0 0 0 1px var(--ui-border),
+    0 1px 2px rgba(16, 24, 40, 0.06),
+    0 4px 12px -6px rgba(16, 24, 40, 0.14) !important;
+}
+.dark .surface-card {
+  background-color: var(--ui-bg-elevated) !important;
+  box-shadow:
+    0 0 0 1px var(--ui-border-accented),
+    0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 白卡浮起：亮色下给卡片级容器统一一层柔和投影（仅 1px 边框不够，白对白会糊） */
+:root:not(.dark) .bg-elevated,
+:root:not(.dark) article {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 4px 12px -4px rgba(16, 24, 40, 0.14);
+}
+
+.dark {
+  /* 覆写 violet 色阶 → 薄荷绿（Gateway Console #63e2b7），暗色下主色自动变薄荷 */
+  --color-violet-50: #eafaf3;
+  --color-violet-100: #d1f5e7;
+  --color-violet-200: #a3ebcf;
+  --color-violet-300: #74e3b8;
+  --color-violet-400: #63e2b7;
+  --color-violet-500: #3fcf9d;
+  --color-violet-600: #26b184;
+  --color-violet-700: #1d8c69;
+  --color-violet-800: #1a6e55;
+  --color-violet-900: #175945;
+  --color-violet-950: #0c3327;
+
+  --ui-bg: #12151b;
+  --ui-bg-muted: #171c24;
+  --ui-bg-elevated: #1d232e;
+  --ui-bg-accented: #2a3140;
+  --ui-border: #2a3140;
+  --ui-border-muted: #1d232e;
+  --ui-border-accented: #364154;
+  --ui-text: #e8edf4;
+  --ui-text-muted: #b8c2cf;
+  --ui-text-dimmed: #6a7188;
+}
+
+/* fleet-panel 式氛围光晕（亮紫+青，暗色加深） */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(900px 460px at 8% -10%, rgba(109, 90, 236, 0.06), transparent 60%),
+    radial-gradient(900px 460px at 92% -10%, rgba(8, 166, 201, 0.06), transparent 60%);
+}
+.dark body::before {
+  background:
+    radial-gradient(900px 460px at 8% -10%, rgba(109, 90, 236, 0.1), transparent 60%),
+    radial-gradient(900px 460px at 92% -10%, rgba(76, 194, 255, 0.07), transparent 60%);
+}
+
+/* 品牌渐变 Logo 块（紫→青），顶栏/登录页共用 */
+.brand-mark {
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: #fff;
+  background: linear-gradient(135deg, #6d5aec, #08a6c9);
+  box-shadow: 0 2px 10px rgba(109, 90, 236, 0.35);
+}

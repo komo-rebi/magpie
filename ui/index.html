@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Magpie Collector · 采集任务</title>
+  <link rel="stylesheet" href="/assets/tabler.min.css"/>
+  <style>
+    .status-dot-lg { width: 10px; height: 10px; }
+    .task-url { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .media-preview img { max-width: 100%; border-radius: 6px; }
+    .media-preview video { max-width: 100%; max-height: 420px; border-radius: 6px; }
+    .json-view { max-height: 320px; overflow: auto; font-size: 0.78rem; background: var(--tblr-body-bg); color: var(--tblr-body-color); }
+    .empty-note { color: var(--tblr-secondary); }
+    .structured-card .post-text { white-space: pre-wrap; word-break: break-word; line-height: 1.55; margin-bottom: .5rem; }
+    .structured-card .post-media { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+    .structured-card .post-media img { width: 140px; height: 140px; border-radius: 6px; object-fit: cover; cursor: zoom-in; }
+    .structured-card .post-media video { max-height: 220px; max-width: 100%; border-radius: 6px; }
+    .media-preview img { width: 180px; height: 180px; object-fit: cover; border-radius: 6px; cursor: zoom-in; }
+    .media-preview video { max-height: 220px; max-width: 100%; border-radius: 6px; }
+    #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 2000; display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+    #lightbox img { max-width: 92vw; max-height: 92vh; width: auto; height: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 8px 40px rgba(0,0,0,.6); }
+    .structured-card .metric-bar { display: flex; flex-wrap: wrap; gap: .75rem; padding: .5rem .75rem; background: var(--tblr-secondary-bg, #f6f8fb); border-radius: 6px; }
+    .structured-card .metric { font-size: .82rem; color: var(--tblr-secondary); white-space: nowrap; }
+    .structured-card .metric b { color: var(--tblr-body-color); }
+    .structured-card .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: .5rem; margin: .5rem 0; }
+    .structured-card .stat-cell { text-align: center; padding: .5rem .25rem; background: var(--tblr-secondary-bg, #f6f8fb); border-radius: 6px; }
+    .structured-card .stat-v { font-weight: 600; font-size: 1.05rem; }
+    .structured-card .card-cover { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; margin-bottom: .75rem; }
+    .structured-card details summary { cursor: pointer; }
+    .structured-card .tiny { font-size: .72rem; }
+  </style>
+</head>
+<body class="theme-light">
+<div class="page">
+  <!-- 顶栏 -->
+  <header class="navbar navbar-expand-md d-print-none">
+    <div class="container-xl">
+      <h1 class="navbar-brand mb-0">
+        <!-- Download SVG icon from http://tabler-icons.io/i/bird -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-bird text-azure" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 20h7"/><path d="M11 20c0 0 4.5 -6.5 5.5 -8.5c1.5 -3 1.5 -5 .5 -7c-1 2 -3.5 3.5 -5 4.5c-2 1.5 -3.5 2 -5 2.5c-1.5 .5 -2 2.5 -2 4c0 1.5 1 3 2.5 3c1 0 1.5 -.5 2 -.5z"/><path d="M16 7c1.5 -1 3 -1.5 4 -1.5c-.5 1.5 -1.5 3 -3 4"/></svg>
+        Magpie Collector
+      </h1>
+      <div class="navbar-nav flex-row order-md-last align-items-center">
+        <div class="nav-item dropdown d-none d-md-flex me-3">
+          <span class="badge badge-outline text-muted" id="chrome-badge"><span class="badge-dot status-dot-lg"></span>&nbsp;检测中…</span>
+        </div>
+        <div class="nav-item d-none d-md-flex me-3">
+          <span class="text-secondary small" id="disk-info">磁盘: -</span>
+        </div>
+        <div class="nav-item dropdown">
+          <a href="#" class="nav-link d-flex align-items-center" data-bs-toggle="dropdown">
+            <span class="small text-secondary" id="app-version">v-</span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+            <a href="#" class="dropdown-item" id="btn-check-update">检查更新</a>
+            <a href="#" class="dropdown-item" id="btn-browser-restart">重启采集浏览器</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+        <div class="row">
+          <!-- 侧边导航 -->
+          <div class="col-lg-2 mb-4">
+            <div class="card">
+              <div class="list-group list-group-flush" role="tablist">
+                <a class="list-group-item list-group-item-action active" href="#workbench" data-nav="workbench">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M19 3.75a2.25 2.25 0 0 1 -2.25 2.25h-7.5a2.25 2.25 0 0 1 -2.25 -2.25v-1.5a2.25 2.25 0 0 1 2.25 -2.25h7.5a2.25 2.25 0 0 1 2.25 2.25z" transform="translate(0 4)"/><path d="M17 12h4"/><path d="M17 16h4"/><path d="M5 9.5v11"/><path d="M5 20.5v.5"/></svg>
+                  工作台
+                </a>
+                <a class="list-group-item list-group-item-action" href="/bigscreen.html" target="_blank">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 5h18"/><path d="M6 9l3 0"/><path d="M11 9l7 0"/><path d="M6 13l7 0"/><path d="M6 17l3 0"/><path d="M11 13l3 0"/><path d="M11 17l7 0"/></svg>
+                  数据大屏 ↗
+                </a>
+                <a class="list-group-item list-group-item-action" href="#tasks" data-nav="tasks">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/></svg>
+                  采集任务
+                </a>
+                <a class="list-group-item list-group-item-action" href="#login" data-nav="login">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><rect x="12" y="4" width="10" height="16" rx="2"/><path d="M12 8h-4a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h4"/><path d="M16 12h-4m4 4h-4"/></svg>
+                  账号管理
+                </a>
+                <a class="list-group-item list-group-item-action" href="#repair" data-nav="repair">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 12l5 5l7 -7"/><path d="M3 12l5 5"/></svg>
+                  AI 修复队列
+                </a>
+                <a class="list-group-item list-group-item-action" href="#skills" data-nav="skills">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 8v-3a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-13z"/><path d="M9 13h6m-6 4h6"/></svg>
+                  采集脚本
+                </a>
+                <a class="list-group-item list-group-item-action" href="#settings" data-nav="settings">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+                  设置
+                </a>
+                <a class="list-group-item list-group-item-action" href="#api" data-nav="api">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 9l-3 3l3 3"/><path d="M16 9l3 3l-3 3"/><path d="M13 5l-2 14"/></svg>
+                  标准 API
+                </a>
+              </div>
+            </div>
+            <div class="card mt-3" id="stats-card">
+              <div class="card-body py-2">
+                <div class="subheader">任务统计</div>
+                <div id="stats-mini" class="small text-secondary">…</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 主区 -->
+          <div class="col-lg-10">
+            <!-- 工作台页（默认） -->
+            <div id="page-workbench">
+              <div class="row g-3 mb-3" id="wb-today-cards"></div>
+              <div class="row g-3">
+                <div class="col-lg-8">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">现在该做什么</h3>
+                      <div class="card-actions">
+                        <a class="btn btn-sm btn-outline-primary" href="/bigscreen.html" target="_blank">📊 打开大屏</a>
+                      </div>
+                    </div>
+                    <div class="card-body p-0"><div class="list-group list-group-flush" id="wb-guides"><div class="list-group-item text-secondary">加载中…</div></div></div>
+                  </div>
+                  <div class="card mt-3">
+                    <div class="card-header"><h3 class="card-title">快捷操作</h3></div>
+                    <div class="card-body btn-list">
+                      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal-new-task">＋ 新建任务</button>
+                      <button class="btn" id="wb-btn-login">🔑 账号管理</button>
+                      <button class="btn" id="wb-btn-restart-browser">🔄 重启采集浏览器</button>
+                      <button class="btn" id="wb-btn-repair">🤖 打开 AI 修复队列</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-4">
+                  <div class="card">
+                    <div class="card-header"><h3 class="card-title">运行状态</h3></div>
+                    <div class="card-body" id="wb-health">加载中…</div>
+                  </div>
+                  <div class="card mt-3">
+                    <div class="card-header"><h3 class="card-title">平台登录态</h3><div class="card-actions"><button class="btn btn-sm" id="wb-btn-refresh-login">刷新</button></div></div>
+                    <div class="card-body py-2" id="wb-logins">加载中…</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 任务页 -->
+            <div id="page-tasks" class="d-none">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">采集任务</h3>
+                  <div class="card-actions">
+                    <select id="filter-status" class="form-select form-select-sm d-inline-block w-auto">
+                      <option value="">全部状态</option>
+                      <option value="pending">pending</option>
+                      <option value="running">running</option>
+                      <option value="success">success</option>
+                      <option value="failed">failed</option>
+                      <option value="canceled">已停止</option>
+                    </select>
+                    <select id="filter-platform" class="form-select form-select-sm d-inline-block w-auto">
+                      <option value="">全部平台</option>
+                    </select>
+                    <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-new-task">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg>
+                      新建任务
+                    </button>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-vcenter card-table">
+                    <thead>
+                      <tr>
+                        <th>任务</th><th>平台</th><th>状态</th><th>目标</th><th>创建时间</th><th>耗时</th><th class="w-1"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="task-tbody">
+                      <tr><td colspan="7" class="text-center py-4 empty-note">加载中…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="card-footer d-flex align-items-center">
+                  <span class="text-secondary small" id="task-page-info">-</span>
+                  <div class="btn-list ms-auto">
+                    <button class="btn btn-sm" id="btn-prev-page">上一页</button>
+                    <button class="btn btn-sm" id="btn-next-page">下一页</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 账号管理页 -->
+            <div id="page-login" class="d-none">
+              <div class="row row-cards">
+                <div class="col-12">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">平台账号</h3>
+                      <div class="card-actions">
+                        <button class="btn btn-sm btn-outline-secondary" id="btn-acc-check-all">全部检测</button>
+                        <button class="btn btn-sm btn-outline-primary" id="btn-acc-login-all">一键登录全部</button>
+                        <button class="btn btn-sm btn-outline-secondary" id="btn-acc-import">导入</button>
+                        <button class="btn btn-sm btn-outline-secondary" id="btn-acc-export">导出</button>
+                        <button class="btn btn-sm btn-primary" id="btn-acc-add">＋ 添加账号</button>
+                      </div>
+                    </div>
+                    <div class="card-body p-0">
+                      <div class="px-3 pt-3 text-secondary small">凭据加密存储（AES-256-GCM，master key: data/secret.key，丢失后无法解密）。一键登录流程：cookie 快照恢复 → 账号密码 → 2FA 自动填码 → 风控挑战转人工接管（在 Chrome 窗口完成，引擎持续等待）。</div>
+                      <div class="table-responsive">
+                        <table class="table table-vcenter card-table">
+                          <thead><tr><th>平台</th><th>账号</th><th>登录方式</th><th>2FA</th><th>状态</th><th>最近登录</th><th class="w-1"></th></tr></thead>
+                          <tbody id="acc-tbody"><tr><td colspan="7" class="text-secondary">加载中…</td></tr></tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">浏览器登录态</h3>
+                      <div class="card-actions">
+                        <button class="btn btn-sm btn-outline-secondary" id="btn-refresh-login">刷新状态</button>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <p class="text-secondary small">采集使用专用 Chrome（共享登录态目录）。首次部署请逐个平台点「打开并登录」，在弹出的浏览器里完成登录后关闭标签页即可，登录态会被保留。</p>
+                      <div class="row g-3" id="login-platforms"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="card">
+                    <div class="card-body py-3">
+                      <div class="d-flex align-items-center">
+                        <span id="browser-dot" title="采集浏览器状态（10s 自动刷新）：绿=CDP 在线 / 灰=离线" style="width:12px;height:12px;border-radius:50%;background:#adb5bd;display:inline-block;margin-right:10px;flex:none;box-shadow:0 0 0 3px rgba(173,181,189,.18)"></span>
+                        <span class="subheader me-3">采集浏览器</span>
+                        <span id="browser-detail" class="small text-secondary">…</span>
+                        <button class="btn btn-sm btn-primary ms-auto" id="btn-browser-open" title="拉起采集专用 Chrome（CDP 9222）；已运行时只开新标签页">打开浏览器</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI 修复队列页 -->
+            <div id="page-repair" class="d-none">
+              <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title">修复流水线</h3></div>
+                <div class="card-body small text-secondary">
+                  失败任务自动进入修复队列：失败快照 → 结构摘要 → LLM 生成新提取脚本 → 离线重放验证 → 双 AI 互审 →
+                  验证通过且源码环境可用时<b>自动写回提取脚本</b>（保留备份，可回滚）。ENV 类错误（网络/浏览器）不入队。
+                </div>
+              </div>
+              <div class="card mb-3 d-none" id="repair-last-card">
+                <div class="card-header"><h3 class="card-title">最近一次修复</h3></div>
+                <div class="card-body" id="repair-last-body"></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">失败队列</h3>
+                  <button class="btn btn-sm btn-outline-secondary ms-auto" id="btn-repair-refresh">刷新</button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-vcenter card-table">
+                    <thead><tr><th>时间</th><th>平台/动作</th><th>错误</th><th>状态</th><th></th></tr></thead>
+                    <tbody id="repair-tbody"><tr><td colspan="5" class="text-secondary">…</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- 采集脚本页 -->
+            <div id="page-skills" class="d-none">
+              <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title">采集脚本（全流程脚本驱动）</h3><span class="card-subtitle">确定性脚本执行，零 LLM；无脚本的任务直接 failed(NOT_SCRIPTED)</span></div>
+                <div class="card-body">
+                  <table class="table table-vcenter card-table mb-0">
+                    <thead><tr><th>平台</th><th>post</th><th>group</th><th>account</th></tr></thead>
+                    <tbody id="scrapers-matrix"><tr><td colspan="4" class="text-secondary small">加载中…</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title">AI 模块（辅助开发 / 修复）</h3><span class="card-subtitle">agent 剧本 + LLM/MCP 配置；采集执行不依赖 AI</span></div>
+                <div class="card-body">
+                  <div id="ai-files-list" class="row g-3">…</div>
+                  <details class="mt-3"><summary class="text-secondary small">查看文件内容</summary>
+                    <pre class="json-view p-2 rounded border mt-2" id="skill-content" style="max-height: 480px; overflow: auto"></pre>
+                  </details>
+                </div>
+              </div>
+            </div>
+
+            <!-- 设置页 -->
+            <div id="page-settings" class="d-none">
+              <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title">采集浏览器</h3></div>
+                <div class="card-body">
+                  <div id="chrome-status-body" class="small">…</div>
+                  <div class="text-secondary tiny mt-2">采集 Chrome（CDP 调试端口 9222）与日常浏览器互不干扰。最低版本要求 Chrome 120（旧版会被 Facebook/Google 登录页拒绝）；新机器没装 Chrome 时可一键下载官方 Chrome for Testing 便携版（~160MB，自动隔离存放）。</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header"><h3 class="card-title">采集设置</h3></div>
+                <div class="card-body">
+                  <div class="mb-3">
+                    <label class="form-label">代理地址</label>
+                    <div class="input-group input-group-flat">
+                      <input class="form-control" id="set-proxy" placeholder="http://127.0.0.1:7890（留空 = 直连）"/>
+                      <span class="input-group-text text-secondary small">作用于采集 Chrome</span>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">浏览器路径</label>
+                    <div class="input-group input-group-flat">
+                      <input class="form-control" id="set-chromepath" placeholder="留空 = 自动探测 Chrome 安装位置"/>
+                      <span class="input-group-text text-secondary small">修改后需重启浏览器</span>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">结果自动清理</label>
+                    <div class="input-group input-group-flat">
+                      <input type="number" min="0" max="3650" class="form-control" id="set-autoclean" style="max-width: 140px"/>
+                      <span class="input-group-text text-secondary small">天；0 = 永不清理（默认）</span>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">远程升级源 URL</label>
+                    <input class="form-control" id="set-updatefeed" placeholder="http://files.internal/magpie-collector/（留空 = 仅手动检查）"/>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">API 鉴权 Token</label>
+                    <div class="input-group input-group-flat">
+                      <input class="form-control" id="set-token" placeholder="留空 = 不鉴权（仅本机访问）"/>
+                      <span class="input-group-text text-secondary small">设置后所有 API 需带 X-Api-Token</span>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary" id="btn-save-settings">保存设置</button>
+                  <span class="text-success small ms-2 d-none" id="settings-saved">✓ 已保存</span>
+                </div>
+              </div>
+
+              <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title">Kafka 对接（内网节点模式）</h3><span class="card-subtitle">外网无法直连本机时，通过 Kafka 消息队列对接：命令/结果/心跳全部走消息通道</span></div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="set-kafka-enabled"/>
+                        <span class="form-check-label">启用 Kafka 对接</span>
+                      </label>
+                    </div>
+                    <div class="col-md-6"><label class="form-label">Broker 地址（逗号分隔）</label><input class="form-control" id="set-kafka-brokers" placeholder="broker1:9092,broker2:9092"/></div>
+                    <div class="col-md-3"><label class="form-label">Topic 前缀</label><input class="form-control" id="set-kafka-prefix" placeholder="magpie"/></div>
+                    <div class="col-md-3"><label class="form-label">节点标识</label><input class="form-control" id="set-kafka-nodeid" placeholder="留空 = 主机名"/></div>
+                    <div class="col-12">
+                      <label class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="set-agent-fallback"/>
+                        <span class="form-check-label">无脚本时降级 agent 实时采集（过渡期兜底，正式环境应关闭并补脚本）</span>
+                      </label>
+                    </div>
+                    <div class="col-12">
+                      <div class="text-secondary small">通道：<code>&lt;前缀&gt;.commands</code> 接收命令 · <code>&lt;前缀&gt;.replies</code> 回复 · <code>&lt;前缀&gt;.results</code> 任务结果推送 · <code>&lt;前缀&gt;.heartbeat</code> 心跳（15s）。连接状态见 <code>GET /api/v1/health</code> 的 kafka 字段。协议详情见「标准 API」页。</div>
+                    </div>
+                    <div class="col-12" id="kafka-status-line"><span class="text-secondary small" id="kafka-status">状态：未查询</span></div>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <button class="btn btn-primary" id="btn-save-settings-kafka">保存 Kafka 设置</button>
+                  <span class="text-success small ms-2 d-none" id="kafka-saved">✓ 已保存并热生效</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 标准 API 文档页 -->
+            <div id="page-api" class="d-none">
+              <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title">对接概览</h3></div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <p class="mb-2">本系统对外提供 <b>/api/v1</b> 标准 REST API，用于与第三方系统对接（账号管理、采集任务下发/查询/管理）。所有响应为统一信封格式：</p>
+                      <pre class="p-2 bg-secondary-lt rounded" style="font-size:.8rem">成功: { "ok": true,  "data": ... }
+失败: { "ok": false, "error": { "code": "错误码", "message": "原因" } }（HTTP 4xx/5xx）</pre>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label"><b>Base URL</b></label>
+                      <input class="form-control" id="api-base-url" value="" readonly/>
+                      <div class="text-secondary small mt-1">本机默认 http://127.0.0.1:7421；远程部署按实际地址</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label"><b>鉴权</b></label>
+                      <p class="mb-1">在「设置」页配置 <b>API 鉴权 Token</b> 后，所有请求需带请求头：</p>
+                      <pre class="p-2 bg-secondary-lt rounded" style="font-size:.8rem">X-Api-Token: &lt;你的Token&gt;</pre>
+                      <div class="text-secondary small">未配置 Token 时无需鉴权（服务仅监听本机时安全）</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title">账号管理 /api/v1/accounts</h3></div>
+                <div class="table-responsive">
+                  <table class="table table-vcenter card-table">
+                    <thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>GET</code></td><td><code>/api/v1/accounts</code></td><td>账号列表（平台/用户名/状态/登录态；不含密码等敏感字段）</td></tr>
+                      <tr><td><code>GET</code></td><td><code>/api/v1/accounts/:id</code></td><td>单账号详情</td></tr>
+                      <tr><td><code>POST</code></td><td><code>/api/v1/accounts</code></td><td>创建账号：<code>{"platform":"facebook","username":"+8613...","password":"...","totp":"..."}</code>（loginMethod 默认 password；Google OAuth 依赖用 <code>oauthAccountId</code>）</td></tr>
+                      <tr><td><code>PATCH</code></td><td><code>/api/v1/accounts/:id</code></td><td>更新账号（部分字段）</td></tr>
+                      <tr><td><code>DELETE</code></td><td><code>/api/v1/accounts/:id</code></td><td>删除账号</td></tr>
+                      <tr><td><code>POST</code></td><td><code>/api/v1/accounts/:id/login</code></td><td>触发自动登录 → 返回 <code>{"jobId":"..."}</code>；随后轮询 login-jobs</td></tr>
+                      <tr><td><code>GET</code></td><td><code>/api/v1/accounts/login-jobs/:jobId</code></td><td>登录任务状态：running / needs_manual（需人工在专用 Chrome 完成风控挑战）/ success / failed</td></tr>
+                      <tr><td><code>POST</code></td><td><code>/api/v1/accounts/:id/check</code></td><td>登录态存活检测（按平台 cookie 判定）</td></tr>
+                      <tr><td><code>POST</code></td><td><code>/api/v1/accounts/:id/cookies</code></td><td>导入 cookies 快照：<code>{"cookies":[...],"origin":"https://..."}</code>（成功后自动置 logged_in）</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="card-footer">
+<pre class="mb-1 api-sample" style="font-size:.75rem;cursor:pointer" title="点击复制"># 创建 Facebook 账号
+curl -X POST http://127.0.0.1:7421/api/v1/accounts \
+  -H "content-type: application/json" \
+  -d '{"platform":"facebook","username":"+8613800138000","password":"xxx","totp":"JBSWY3DPEHPK3PXP"}'</pre>
+<pre class="mb-0 api-sample" style="font-size:.75rem;cursor:pointer" title="点击复制"># 触发登录并轮询结果
+curl -X POST http://127.0.0.1:7421/api/v1/accounts/:id/login
+curl http://127.0.0.1:7421/api/v1/accounts/login-jobs/:jobId</pre>
+                </div>
+              </div>
+
+              <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title">采集任务 /api/v1/tasks</h3></div>
+                <div class="card-body pb-1">
+                  <p class="text-secondary small mb-2">任务生命周期：<code>pending</code> → <code>running</code> → <code>success</code> / <code>failed</code>（errorCode+errorMessage 可查）/ <code>canceled</code>。平台：facebook / x / reddit / instagram / youtube / tiktok；动作：post / profile / live / search。入口只校验域名归属，链接有效性由采集过程判断。</p>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-vcenter card-table">
+                    <thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>POST</code></td><td><code>/api/v1/tasks</code></td><td>下发单任务：<code>{"platform":"facebook","action":"post","target":{"url":"https://..."},"priority":3}</code>。重复提交窗口内自动去重返回原任务</td></tr>
+                      <tr><td><code>POST</code></td><td><code>/api/v1/tasks/batch</code></td><td>批量下发：<code>{"tasks":[...]}</code>（单批 ≤50）</td></tr>
+                      <tr><td><code>GET</code></td><td><code>/api/v1/tasks</code></td><td>任务列表（支持 platform / status / limit 等过滤参数）</td></tr>
+                      <tr><td><code>GET</code></td><td><code>/api/v1/tasks/:id</code></td><td>任务详情（状态/重试计数/错误码/时间戳）</td></tr>
+                      <tr><td><code>GET</code></td><td><code>/api/v1/tasks/:id/result</code></td><td>采集结果（结构化正文/作者/互动量/媒体/发布时间）</td></tr>
+                      <tr><td><code>GET</code></td><td><code>/api/v1/tasks/:id/artifacts</code></td><td>产物清单（截图/媒体文件，可直接下载）</td></tr>
+                      <tr><td><code>POST</code></td><td><code>/api/v1/tasks/:id/cancel</code></td><td>取消任务（pending 直接收敛为 canceled；running 发出中止信号；已终态返回 NOT_CANCELLABLE）</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="card-footer">
+<pre class="mb-1 api-sample" style="font-size:.75rem;cursor:pointer" title="点击复制"># 下发采集任务
+curl -X POST http://127.0.0.1:7421/api/v1/tasks \
+  -H "content-type: application/json" \
+  -H "X-Api-Token: 你的Token" \
+  -d '{"platform":"facebook","action":"post","target":{"url":"https://www.facebook.com/groups/123/posts/456/"}}'</pre>
+<pre class="mb-1 api-sample" style="font-size:.75rem;cursor:pointer" title="点击复制"># 轮询状态 → 取结果
+curl http://127.0.0.1:7421/api/v1/tasks/:taskId
+curl http://127.0.0.1:7421/api/v1/tasks/:taskId/result</pre>
+<pre class="mb-0 api-sample" style="font-size:.75rem;cursor:pointer" title="点击复制"># 批量下发
+curl -X POST http://127.0.0.1:7421/api/v1/tasks/batch \
+  -H "content-type: application/json" \
+  -d '{"tasks":[{"platform":"x","action":"post","target":{"url":"https://x.com/a/status/1"}},{"platform":"reddit","action":"post","target":{"url":"https://www.reddit.com/r/x/comments/abc/"}}]}'</pre>
+                </div>
+              </div>
+
+              <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title">Kafka 对接（内网节点模式）</h3><span class="card-subtitle">采集节点无法被公网直连时，用消息队列双向对接</span></div>
+                <div class="card-body">
+                  <p class="mb-2"><b>拓扑</b>：节点主动连 broker（出站方向，内网只需允许出站）；对接系统连同一 broker 收发消息。在「设置」页启用并配置 brokers。</p>
+                  <table class="table table-vcenter card-table mb-3">
+                    <thead><tr><th>Topic</th><th>方向</th><th>内容</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>&lt;前缀&gt;.commands</code></td><td>对接系统 → 节点</td><td>命令（下发任务/查询/取消/账号管理）</td></tr>
+                      <tr><td><code>&lt;前缀&gt;.replies</code></td><td>节点 → 对接系统</td><td>命令回复（带原命令 id 关联）</td></tr>
+                      <tr><td><code>&lt;前缀&gt;.results</code></td><td>节点 → 对接系统</td><td>任务终态主动推送（REST 下发的任务也推）</td></tr>
+                      <tr><td><code>&lt;前缀&gt;.heartbeat</code></td><td>节点 → 对接系统</td><td>健康心跳，15s 一跳（含 restHealth + stats 快照）</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="mb-1"><b>命令 envelope</b>（发到 .commands，JSON）：</p>
+                  <pre class="p-2 bg-secondary-lt rounded mb-3" style="font-size:.8rem">{ "id": "cmd-uuid（自定义，回复原样带回）", "type": "task.create", "payload": { "platform": "facebook", "action": "post", "target": { "url": "https://..." } }, "ts": 1793870000000 }</pre>
+                  <p class="mb-1"><b>回复 envelope</b>（.replies）：</p>
+                  <pre class="p-2 bg-secondary-lt rounded mb-3" style="font-size:.8rem">{ "id": "cmd-uuid", "ts": ..., "ok": true, "data": { "task": { "taskId": "fb-post-..." } } }
+{ "id": "cmd-uuid", "ts": ..., "ok": false, "error": { "code": "...", "message": "..." } }</pre>
+                  <p class="mb-1"><b>心跳消息</b>（.heartbeat）：</p>
+                  <pre class="p-2 bg-secondary-lt rounded mb-3" style="font-size:.8rem">{ "nodeId": "节点标识", "ts": ..., "status": "online", "restHealth": { ok, db, chrome, kafka }, "stats": { totals, today, ... } }</pre>
+                  <p class="mb-1"><b>命令 type 清单</b>（payload 同 /api/v1 对应请求体）：</p>
+                  <p class="small text-secondary">health.get · stats.get · tasks.list（payload: {filter:{platform,status,limit}}）· task.get · task.create · tasks.batch · task.cancel · task.result · task.artifacts · accounts.list · account.get · account.create · account.update · account.delete · account.login · account.loginStatus · account.check · account.cookies</p>
+                </div>
+                <div class="card-footer">
+<pre class="mb-0 api-sample" style="font-size:.75rem;cursor:pointer" title="点击复制">// 对接方（kafkajs）示例：下发任务并等回复
+const { Kafka } = require('kafkajs');
+const k = new Kafka({ clientId: 'upstream', brokers: ['broker:9092'] });
+const producer = k.producer(); const consumer = k.consumer({ groupId: 'upstream-1' });
+(async () => {
+  await producer.connect(); await consumer.connect();
+  await consumer.subscribe({ topic: 'magpie.replies', fromBeginning: false });
+  consumer.run({ eachMessage: async ({ message }) => console.log('回复:', message.value.toString()) });
+  await producer.send({ topic: 'magpie.commands', messages: [{ value: JSON.stringify({
+    id: 'cmd-1', type: 'task.create', ts: Date.now(),
+    payload: { platform: 'facebook', action: 'post', target: { url: 'https://www.facebook.com/groups/123/posts/456/' } }
+  }) }] });
+})();</pre>
+                </div>
+              </div>
+
+              <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title">系统</h3></div>
+                <div class="table-responsive">
+                  <table class="table table-vcenter card-table">
+                    <thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>GET</code></td><td><code>/api/v1/health</code></td><td>健康检查（免鉴权；含 db/chrome 状态）</td></tr>
+                      <tr><td><code>GET</code></td><td><code>/api/v1/stats</code></td><td>采集统计概览（近 14 天成功率等）</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer footer-transparent d-print-none">
+    <div class="container-xl text-center text-secondary small">
+      Magpie Collector · 本机采集服务 · <span id="server-hint">127.0.0.1</span>
+    </div>
+  </footer>
+</div>
+
+<!-- 新建任务模态框 -->
+<div class="modal modal-blur" id="modal-new-task" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">新建采集任务</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="nav nav-tabs mb-3">
+          <li class="nav-item"><a class="nav-link active" href="#tab-single" data-bs-toggle="tab">单个任务</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tab-batch" data-bs-toggle="tab">批量任务</a></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane active" id="tab-single">
+            <div class="row g-3">
+              <div class="col-4"><label class="form-label">平台</label><select class="form-select" id="new-platform"><option value="facebook">facebook</option><option value="x">x</option><option value="reddit">reddit</option><option value="instagram">instagram</option><option value="youtube">youtube</option><option value="tiktok">tiktok</option></select></div>
+              <div class="col-4"><label class="form-label">动作</label><select class="form-select" id="new-action"><option value="post">post（帖子详情）</option><option value="profile">profile（主页信息）</option><option value="live">live（直播）</option><option value="search">search（搜索）</option></select></div>
+              <div class="col-12"><label class="form-label">目标 URL</label><input class="form-control" id="new-url" placeholder="https://www.facebook.com/..."/></div>
+            </div>
+          </div>
+          <div class="tab-pane" id="tab-batch">
+            <label class="form-label">每行一条：<code>平台,动作,URL</code></label>
+            <textarea class="form-control" id="batch-text" rows="7" placeholder="facebook,post,https://www.facebook.com/watch?v=...
+x,post,https://x.com/user/status/123"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="text-danger small me-auto d-none" id="new-task-error"></span>
+        <button class="btn" data-bs-dismiss="modal">取消</button>
+        <button class="btn btn-primary" id="btn-submit-task">提交任务</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 任务详情模态框 -->
+<div class="modal modal-blur" id="modal-task" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="task-title">任务详情</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="task-detail-body">…</div>
+    </div>
+  </div>
+</div>
+
+<!-- 更新提示模态框 -->
+<div class="modal modal-blur" id="modal-update" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center py-4">
+        <div id="update-msg" class="mb-3">…</div>
+        <button class="btn" data-bs-dismiss="modal">关闭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal modal-blur" id="modal-account-edit" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="acc-edit-title">添加账号</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-4"><label class="form-label">平台</label><select class="form-select" id="acc-platform"><option value="facebook">facebook</option><option value="x">x</option><option value="instagram">instagram</option><option value="reddit">reddit</option><option value="youtube">youtube</option><option value="tiktok">tiktok</option><option value="threads">threads</option><option value="google">google</option></select></div>
+          <div class="col-4"><label class="form-label">显示名（可选）</label><input class="form-control" id="acc-label" placeholder="如：主号 / 汽车群组号"/></div>
+          <div class="col-4"><label class="form-label">登录方式</label><select class="form-select" id="acc-method"><option value="password">账号密码</option><option value="oauth_google">Google OAuth（先登依赖账号）</option><option value="manual">仅人工（不自动登录）</option></select></div>
+          <div class="col-6"><label class="form-label">用户名 / 邮箱 / 手机号</label><input class="form-control" id="acc-username" autocomplete="off"/></div>
+          <div class="col-6"><label class="form-label">密码 <span class="text-secondary" id="acc-pass-hint"></span></label><input class="form-control" type="password" id="acc-password" autocomplete="new-password" placeholder=""/></div>
+          <div class="col-6"><label class="form-label">TOTP 密钥（2FA） <span class="text-secondary" id="acc-totp-hint"></span></label><input class="form-control" id="acc-totp" autocomplete="off" placeholder="Google Authenticator 设置密钥，如 JBSWY3DPEHPK3PXP"/></div>
+          <div class="col-6"><label class="form-label">Google OAuth 依赖账号 <span class="text-secondary" id="acc-oauth-wrap"></span></label><select class="form-select" id="acc-oauth"><option value="">选择 Google（YouTube）账号…</option></select></div>
+          <div class="col-12"><label class="form-label">备用恢复码（可选，逗号/换行分隔；TOTP 不可用时自动使用）</label><textarea class="form-control" id="acc-recovery" rows="2"></textarea></div>
+          <div class="col-12"><label class="form-label">备注（可选）</label><textarea class="form-control" id="acc-notes" rows="2"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-link link-secondary" data-bs-dismiss="modal">取消</button>
+        <button class="btn btn-primary" id="btn-acc-save">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal modal-blur" id="modal-account-login" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">自动登录进度</h5>
+        <button class="btn-close" id="btn-acc-login-close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="acc-login-status" class="mb-3"></div>
+        <div id="acc-login-steps" class="font-monospace small text-secondary" style="max-height:300px;overflow-y:auto"></div>
+        <div class="text-secondary small mt-2">遇到平台风控挑战时请直接在专用 Chrome 窗口完成验证，引擎会自动接续。本窗口可关闭，登录在后台继续。</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-bs-dismiss="modal">后台运行</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal modal-blur" id="modal-account-import" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">导入账号</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="text-secondary small mb-2">粘贴导出的 JSON（{"version":1,"accounts":[…]} 或纯数组）。同平台同用户名自动去重。</div>
+        <textarea class="form-control font-monospace" id="acc-import-text" rows="10" placeholder='{ "accounts": [ { "platform": "facebook", "username": "…", "password": "…", "totpSecret": "…" } ] }'></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-link link-secondary" data-bs-dismiss="modal">取消</button>
+        <button class="btn btn-primary" id="btn-acc-import-go">导入</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/tabler.min.js"></script>
+<script src="/app.js"></script>
+<div id="lightbox"><img alt=""/></div>
+</body>
+</html>

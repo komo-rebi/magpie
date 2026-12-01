@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "scripts": {
+    "x/post": {
+      "file": "x_post.mjs",
+      "contentHash": "8c9153b08a4e2a747bb1c55cc72dc767f2293f27d9ec26f3a857d2f4db027d24",
+      "enabled": true,
+      "note": "POC tmwvvmf7a：与内置 xPost 同逻辑，验证插件通道"
+    }
+  }
+}

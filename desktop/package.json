@@ -1,0 +1,25 @@
+{
+  "name": "magpie-collector-desktop",
+  "productName": "Magpie Collector",
+  "version": "0.2.1",
+  "private": true,
+  "description": "采集平台桌面版：任务界面 + 本机采集服务",
+  "main": "dist/main.js",
+  "author": "magpie",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "npm run build && electron .",
+    "pack:dir": "electron-builder --dir",
+    "dist": "npm run prebuild:pack && npm run server:bundle && npm run build && electron-builder --win nsis",
+    "prebuild:pack": "node -e \"const fs=require('fs');fs.mkdirSync('build',{recursive:true});fs.copyFileSync(process.env.NODE_EXE || 'C:/Program Files/nodejs/node.exe','build/node.exe')\"",
+    "server:bundle": "node scripts/prepare-bundle.mjs"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.4"
+  },
+  "devDependencies": {
+    "electron": "^37.10.3",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.9.3"
+  }
+}

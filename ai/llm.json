@@ -1,0 +1,7 @@
+{
+  "$comment": "AI 模块 LLM 配置（脚本开发辅助 / AI 修复队列 / agent 兜底采集共用）。provider 见 pi 文档；apiKey 走环境变量不落盘。",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-5-20250929",
+  "apiKeyEnv": "ANTHROPIC_API_KEY",
+  "smallModel": { "provider": "anthropic", "model": "claude-haiku-4-5-20251001", "apiKeyEnv": "ANTHROPIC_API_KEY" }
+}

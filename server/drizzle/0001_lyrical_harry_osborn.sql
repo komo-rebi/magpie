@@ -1,0 +1,1 @@
+ALTER TABLE `task` ADD `priority` integer DEFAULT 3 NOT NULL;

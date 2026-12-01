@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magpie · 数据大屏</title>
+<script src="/vendor/echarts.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#050e1d; }
+  body { font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif; color:#dbeafe; }
+
+  /* ===== 1920×1080 设计稿等比缩放 ===== */
+  #stage { width:1920px; height:1080px; position:absolute; left:50%; top:50%;
+           transform-origin:center center; display:flex; flex-direction:column; padding:0 24px 20px; }
+
+  /* ===== 背景：深蓝渐变 + 网格 ===== */
+  .bg-grid { position:fixed; inset:0; pointer-events:none;
+    background:
+      linear-gradient(rgba(56,189,248,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,.045) 1px, transparent 1px);
+    background-size:44px 44px; }
+  .bg-glow { position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse 1200px 600px at 50% -5%, rgba(45,110,220,.28), transparent 60%),
+               radial-gradient(ellipse 900px 500px at 8% 105%, rgba(20,80,180,.15), transparent 60%),
+               radial-gradient(ellipse 900px 500px at 95% 100%, rgba(20,80,180,.12), transparent 60%); }
+
+  /* ===== 顶栏 ===== */
+  header { height:72px; flex:none; display:flex; align-items:center; position:relative; margin-bottom:12px; }
+  header::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:linear-gradient(90deg, transparent, rgba(56,189,248,.7) 20%, rgba(56,189,248,.7) 80%, transparent); }
+  header::before { content:''; position:absolute; left:20%; right:20%; bottom:-1px; height:4px;
+    background:linear-gradient(90deg, transparent, rgba(125,211,252,.9), transparent); filter:blur(1px); }
+  .hd-side { flex:1; display:flex; align-items:center; gap:14px; }
+  .hd-side.right { justify-content:flex-end; }
+  h1 { position:absolute; left:50%; transform:translateX(-50%); font-size:30px; font-weight:700;
+       letter-spacing:8px; white-space:nowrap;
+       background:linear-gradient(180deg,#fff,#8ec9ff); -webkit-background-clip:text; background-clip:text; color:transparent;
+       text-shadow:0 0 24px rgba(56,189,248,.45); }
+  .hd-tag { font-size:13px; color:#7ba6cc; letter-spacing:2px; }
+  .logo-dot { width:10px; height:10px; border-radius:2px; transform:rotate(45deg);
+    background:#38bdf8; box-shadow:0 0 12px #38bdf8; }
+  #clock { font-size:26px; font-weight:600; font-family:Consolas,monospace; color:#cfe8ff; letter-spacing:2px; }
+  #date-str { font-size:13px; color:#6d9bc4; margin-top:2px; }
+  .status-pill { display:flex; align-items:center; gap:7px; font-size:13px; color:#9fc3e8;
+    padding:5px 14px; border:1px solid rgba(56,189,248,.3); border-radius:20px; background:rgba(13,40,70,.5); }
+  .dot { width:8px; height:8px; border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399; }
+  .dot.warn { background:#fbbf24; box-shadow:0 0 8px #fbbf24; }
+  .dot.bad { background:#f87171; box-shadow:0 0 8px #f87171; }
+
+  /* ===== 主体三列 ===== */
+  main { flex:1; min-height:0; display:grid; grid-template-columns:300px 1fr 330px; gap:14px; }
+  .col { display:flex; flex-direction:column; gap:14px; min-height:0; }
+
+  /* ===== 面板：半透明 + 发光边框 + 四角折角 ===== */
+  .panel { position:relative; background:linear-gradient(160deg, rgba(16,42,74,.62), rgba(10,26,48,.55));
+    border:1px solid rgba(64,144,200,.28); display:flex; flex-direction:column; min-height:0; }
+  .panel::before, .panel::after, .panel .c3, .panel .c4 { content:''; position:absolute; width:14px; height:14px; pointer-events:none; }
+  .panel::before { left:-1px; top:-1px; border-left:2px solid #38bdf8; border-top:2px solid #38bdf8; }
+  .panel::after  { right:-1px; top:-1px; border-right:2px solid #38bdf8; border-top:2px solid #38bdf8; }
+  .panel .c3 { left:-1px; bottom:-1px; border-left:2px solid #38bdf8; border-bottom:2px solid #38bdf8; }
+  .panel .c4 { right:-1px; bottom:-1px; border-right:2px solid #38bdf8; border-bottom:2px solid #38bdf8; }
+  .p-head { flex:none; height:40px; display:flex; align-items:center; gap:8px; padding:0 14px;
+    background:linear-gradient(90deg, rgba(56,189,248,.14), transparent 70%); border-bottom:1px solid rgba(64,144,200,.2); }
+  .p-head .bar { width:4px; height:16px; background:linear-gradient(180deg,#38bdf8,#2563eb); box-shadow:0 0 6px rgba(56,189,248,.8); }
+  .p-head .t { font-size:15px; font-weight:600; letter-spacing:2px; color:#d5e9ff; }
+  .p-head .sub { margin-left:auto; font-size:12px; color:#5e8ab5; }
+  .p-body { flex:1; min-height:0; padding:10px 14px; }
+
+  /* ===== KPI ===== */
+  .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; height:100%; }
+  .kpi { position:relative; border:1px solid rgba(64,144,200,.22); background:rgba(10,28,52,.5);
+    padding:12px 14px; display:flex; flex-direction:column; justify-content:center; overflow:hidden; }
+  .kpi::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--c,#38bdf8); box-shadow:0 0 10px var(--c,#38bdf8); }
+  .kpi .num { font-size:34px; font-weight:700; font-family:Consolas,'DIN Alternate',monospace; color:var(--c,#38bdf8);
+    text-shadow:0 0 16px color-mix(in srgb, var(--c,#38bdf8) 55%, transparent); line-height:1.1; }
+  .kpi .lbl { font-size:13px; color:#8fb4d9; margin-top:4px; letter-spacing:1px; }
+  .kpi .delta { font-size:11px; margin-top:2px; color:#5e8ab5; }
+  .kpi .delta b.up { color:#34d399; } .kpi .delta b.down { color:#f87171; }
+
+  /* ===== 成果流 ===== */
+  #feed-panel { flex:1.15; }
+  .feed-list { height:100%; overflow:hidden; display:flex; flex-direction:column; gap:8px; }
+  .feed-item { flex:none; display:flex; gap:10px; align-items:center; padding:7px 10px;
+    background:rgba(12,32,60,.45); border:1px solid rgba(64,144,200,.16); }
+  .feed-item img { width:64px; height:40px; object-fit:cover; flex:none; background:#0a1a30; }
+  .feed-item .no-img { width:64px; height:40px; flex:none; display:flex; align-items:center; justify-content:center;
+    background:rgba(56,189,248,.08); color:#386fa4; font-size:16px; }
+  .feed-main { flex:1; min-width:0; }
+  .feed-title { font-size:13px; color:#d5e9ff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .feed-meta { font-size:11px; color:#5e8ab5; margin-top:3px; display:flex; gap:10px; }
+  .feed-meta .ok { color:#34d399; } .feed-meta .pf { color:#7ba6cc; }
+  .feed-status { flex:none; font-size:11px; padding:3px 9px; border-radius:10px; }
+  .feed-status.ok { color:#34d399; border:1px solid rgba(52,211,153,.4); background:rgba(52,211,153,.08); }
+  .feed-status.bad { color:#f87171; border:1px solid rgba(248,113,113,.4); background:rgba(248,113,113,.08); }
+
+  /* ===== 排行 / 列表 ===== */
+  .rank-list { height:100%; overflow:hidden; display:flex; flex-direction:column; gap:6px; }
+  .rank-item { display:flex; align-items:center; gap:9px; padding:6px 9px; font-size:12.5px;
+    background:rgba(12,32,60,.35); }
+  .rank-no { flex:none; width:20px; height:20px; display:flex; align-items:center; justify-content:center;
+    font-family:Consolas,monospace; font-weight:700; font-size:12px; color:#071426; background:#5e8ab5; }
+  .rank-item:nth-child(1) .rank-no { background:#f87171; }
+  .rank-item:nth-child(2) .rank-no { background:#fb923c; }
+  .rank-item:nth-child(3) .rank-no { background:#fbbf24; }
+  .rank-main { flex:1; min-width:0; }
+  .rank-title { color:#c9def7; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rank-sub { font-size:11px; color:#5e8ab5; margin-top:2px; }
+  .rank-val { flex:none; font-family:Consolas,monospace; font-weight:700; color:#f87171; font-size:13px; }
+
+  /* 平台登录态迷你列表 */
+  .plat-list { height:100%; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; gap:6px; align-content:start; }
+  .plat-item { display:flex; align-items:center; gap:8px; padding:7px 10px; font-size:12.5px;
+    background:rgba(12,32,60,.4); border:1px solid rgba(64,144,200,.14); }
+  .plat-item .nm { flex:1; color:#c9def7; }
+  .plat-item .st { font-size:11px; }
+  .plat-item .st.ok { color:#34d399; } .plat-item .st.bad { color:#f87171; }
+
+  .footer-strip { flex:none; height:26px; display:flex; align-items:center; justify-content:space-between;
+    font-size:11.5px; color:#4a739f; letter-spacing:1px; }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div><div class="bg-grid"></div>
+<div id="stage">
+  <header>
+    <div class="hd-side">
+      <div class="logo-dot"></div>
+      <div><div class="hd-tag">MAGPIE COLLECTOR</div></div>
+    </div>
+    <h1>采集数据监控大屏</h1>
+    <div class="hd-side right">
+      <div style="text-align:right">
+        <div id="clock">--:--:--</div>
+        <div id="date-str">----</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 左列 -->
+    <div class="col" style="flex:none;">
+      <div class="panel" style="flex:1.05;">
+        <span class="c3"></span><span class="c4"></span>
+        <div class="p-head"><span class="bar"></span><span class="t">今日任务</span><span class="sub" id="kpi-date"></span></div>
+        <div class="p-body"><div class="kpi-grid">
+          <div class="kpi" style="--c:#34d399"><div class="num" id="k-ok">-</div><div class="lbl">成功</div><div class="delta">昨日 <b id="k-ok-y">-</b></div></div>
+          <div class="kpi" style="--c:#f87171"><div class="num" id="k-bad">-</div><div class="lbl">失败</div><div class="delta">昨日 <b id="k-bad-y">-</b></div></div>
+          <div class="kpi" style="--c:#fbbf24"><div class="num" id="k-queue">-</div><div class="lbl">排队中</div><div class="delta">待执行</div></div>
+          <div class="kpi" style="--c:#a78bfa"><div class="num" id="k-repair">-</div><div class="lbl">待修复</div><div class="delta">AI 队列</div></div>
+        </div></div>
+      </div>
+      <div class="panel" style="flex:1;">
+        <span class="c3"></span><span class="c4"></span>
+        <div class="p-head"><span class="bar"></span><span class="t">平台登录态</span><span class="sub" id="plat-sub"></span></div>
+        <div class="p-body"><div class="plat-list" id="plat-list"></div></div>
+      </div>
+      <div class="panel" style="flex:.85;">
+        <span class="c3"></span><span class="c4"></span>
+        <div class="p-head"><span class="bar"></span><span class="t">采集浏览器</span></div>
+        <div class="p-body" style="display:flex; flex-direction:column; justify-content:space-around;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px;color:#8fb4d9">运行状态</span>
+            <span class="status-pill" id="chrome-pill"><span class="dot" id="chrome-dot"></span><span id="chrome-txt">-</span></span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px;color:#8fb4d9">平均耗时</span>
+            <span id="avg-dur" style="font-family:Consolas,monospace;font-size:20px;font-weight:700;color:#38bdf8">-</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px;color:#8fb4d9">累计任务</span>
+            <span id="total-tasks" style="font-family:Consolas,monospace;font-size:20px;font-weight:700;color:#8ec9ff">-</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中列 -->
+    <div class="col">
+      <div class="panel" style="flex:1.5;">
+        <span class="c3"></span><span class="c4"></span>
+        <div class="p-head"><span class="bar"></span><span class="t">14 天采集趋势</span><span class="sub">成功 / 失败 · 成功率</span></div>
+        <div class="p-body"><div id="chart-trend" style="width:100%;height:100%"></div></div>
+      </div>
+      <div class="panel" id="feed-panel">
+        <span class="c3"></span><span class="c4"></span>
+        <div class="p-head"><span class="bar"></span><span class="t">最近采集成果</span><span class="sub" id="feed-sub"></span></div>
+        <div class="p-body"><div class="feed-list" id="feed-list"><div style="color:#5e8ab5;font-size:13px;padding:8px">加载中…</div></div></div>
+      </div>
+    </div>
+
+    <!-- 右列 -->
+    <div class="col" style="flex:none;">
+      <div class="panel" style="flex:1;">
+        <span class="c3"></span><span class="c4"></span>
+        <div class="p-head"><span class="bar"></span><span class="t">平台分布</span><span class="sub">14 天</span></div>
+        <div class="p-body"><div id="chart-plat" style="width:100%;height:100%"></div></div>
+      </div>
+      <div class="panel" style="flex:1;">
+        <span class="c3"></span><span class="c4"></span>
+        <div class="p-head"><span class="bar"></span><span class="t">动作类型分布</span><span class="sub">14 天</span></div>
+        <div class="p-body"><div id="chart-action" style="width:100%;height:100%"></div></div>
+      </div>
+      <div class="panel" style="flex:.9;">
+        <span class="c3"></span><span class="c4"></span>
+        <div class="p-head"><span class="bar"></span><span class="t">失败原因 TOP</span><span class="sub">14 天聚合</span></div>
+        <div class="p-body"><div class="rank-list" id="fail-list"><div style="color:#5e8ab5;font-size:13px;padding:8px">加载中…</div></div></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer-strip">
+    <span>MAGPIE COLLECTOR · DATA VISUALIZATION</span>
+    <span id="refresh-info">30s 自动刷新 · 数据来源：本机采集服务</span>
+  </div>
+</div>
+
+<script>
+/* ===== 缩放适配（1920×1080 → 任意窗口，等比居中） ===== */
+function fitStage() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('stage').style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize', () => { fitStage(); });
+
+/* ===== 时钟 ===== */
+function tickClock() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  document.getElementById('clock').textContent = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  const wd = '日一二三四五六'[d.getDay()];
+  document.getElementById('date-str').textContent = `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} 星期${wd}`;
+}
+
+/* ===== ECharts 公共样式 ===== */
+const AXIS = { axisLine:{lineStyle:{color:'rgba(96,150,205,.35)'}}, axisLabel:{color:'#7ba6cc', fontSize:11},
+               splitLine:{lineStyle:{color:'rgba(96,150,205,.12)'}} };
+const PALETTE = ['#38bdf8','#34d399','#fbbf24','#a78bfa','#f472b6','#4ade80','#60a5fa','#fb923c','#22d3ee','#e879f9'];
+
+let chTrend, chPlat, chAction;
+
+function initCharts() {
+  chTrend = echarts.init(document.getElementById('chart-trend'));
+  chTrend.setOption({
+    animation:true, color:PALETTE,
+    grid:{ left:46, right:46, top:34, bottom:26 },
+    legend:{ top:2, right:8, textStyle:{color:'#9fc3e8', fontSize:12}, itemWidth:14, itemHeight:8, data:['成功','失败','成功率'] },
+    tooltip:{ trigger:'axis', backgroundColor:'rgba(10,26,48,.92)', borderColor:'rgba(64,144,200,.4)',
+              textStyle:{color:'#dbeafe', fontSize:12} },
+    xAxis:{ type:'category', data:[], ...AXIS, splitLine:{show:false}, axisTick:{show:false} },
+    yAxis:[
+      { type:'value', name:'任务数', nameTextStyle:{color:'#5e8ab5', fontSize:11}, ...AXIS },
+      { type:'value', name:'成功率', nameTextStyle:{color:'#5e8ab5', fontSize:11}, min:0, max:100,
+        axisLabel:{...AXIS.axisLabel, formatter:'{value}%'}, splitLine:{show:false}, axisLine:{show:false} }
+    ],
+    series:[
+      { name:'成功', type:'bar', stack:'t', barMaxWidth:26, itemStyle:{ color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#34d399'},{offset:1,color:'#0d9d76'}]), borderRadius:[3,3,0,0] }, data:[] },
+      { name:'失败', type:'bar', stack:'t', barMaxWidth:26, itemStyle:{ color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#f87171'},{offset:1,color:'#b91c1c'}]), borderRadius:[3,3,0,0] }, data:[] },
+      { name:'成功率', type:'line', yAxisIndex:1, smooth:true, symbol:'circle', symbolSize:5,
+        lineStyle:{color:'#fbbf24', width:2}, itemStyle:{color:'#fbbf24'},
+        areaStyle:{ color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(251,191,36,.22)'},{offset:1,color:'rgba(251,191,36,0)'}]) }, data:[] }
+    ]
+  });
+
+  chPlat = echarts.init(document.getElementById('chart-plat'));
+  chPlat.setOption({
+    animation:true, color:PALETTE,
+    tooltip:{ trigger:'item', backgroundColor:'rgba(10,26,48,.92)', borderColor:'rgba(64,144,200,.4)', textStyle:{color:'#dbeafe', fontSize:12} },
+    legend:{ bottom:0, textStyle:{color:'#9fc3e8', fontSize:11}, itemWidth:12, itemHeight:7 },
+    series:[{
+      type:'pie', radius:['48%','72%'], center:['50%','44%'],
+      itemStyle:{ borderColor:'#081426', borderWidth:2 },
+      label:{ show:false },
+      labelLine:{ show:false },
+      data:[]
+    }],
+    graphic:[{ type:'text', left:'center', top:'36%', style:{ text:'-', fill:'#8ec9ff', fontSize:30, fontWeight:700, fontFamily:'Consolas' } },
+             { type:'text', left:'center', top:'46%', style:{ text:'14 天任务', fill:'#5e8ab5', fontSize:12 } }]
+  });
+
+  chAction = echarts.init(document.getElementById('chart-action'));
+  chAction.setOption({
+    animation:true,
+    grid:{ left:90, right:34, top:8, bottom:8 },
+    tooltip:{ trigger:'item', backgroundColor:'rgba(10,26,48,.92)', borderColor:'rgba(64,144,200,.4)', textStyle:{color:'#dbeafe', fontSize:12} },
+    xAxis:{ type:'value', ...AXIS, splitLine:{lineStyle:{color:'rgba(96,150,205,.1)'}} },
+    yAxis:{ type:'category', inverse:true, ...AXIS, axisTick:{show:false}, splitLine:{show:false}, axisLabel:{color:'#a9c8ea', fontSize:12} },
+    series:[{
+      type:'bar', barMaxWidth:14,
+      itemStyle:{ color:new echarts.graphic.LinearGradient(1,0,0,0,[{offset:0,color:'#38bdf8'},{offset:1,color:'rgba(37,99,235,.35)'}]), borderRadius:[0,7,7,0] },
+      label:{ show:true, position:'right', color:'#8ec9ff', fontSize:11, fontFamily:'Consolas' },
+      data:[]
+    }]
+  });
+}
+
+/* ===== 工具 ===== */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDur = (ms) => !ms ? '-' : ms < 60000 ? `${(ms/1000).toFixed(1)}s` : `${Math.floor(ms/60000)}m${Math.round((ms%60000)/1000)}s`;
+const hhmm = (t) => { const d = new Date(t); const p = (n)=>String(n).padStart(2,'0'); return `${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+/* ===== 数据加载（字段以实际 API 为准） ===== */
+async function loadOnce() {
+  const [wb, ov, lg] = await Promise.all([
+    fetch('/workbench').then(r => r.json()).catch(() => null),
+    fetch('/stats/overview?days=14').then(r => r.json()).catch(() => null),
+    fetch('/browser/logins').then(r => r.json()).catch(() => null),
+  ]);
+  if (!wb || !ov) return;
+
+  /* KPI：今日成败 / 排队 / 待修复；昨日取 trend 倒数第二天 */
+  const days = ov.trend || [];
+  const y = days.length >= 2 ? days[days.length-2] : null;
+  document.getElementById('k-ok').textContent = wb.today?.success || 0;
+  document.getElementById('k-bad').textContent = wb.today?.failed || 0;
+  document.getElementById('k-queue').textContent = (wb.counts?.pending||0) + (wb.counts?.running||0) + (wb.counts?.retry||0);
+  document.getElementById('k-repair').textContent = wb.openFailures ?? 0;
+  document.getElementById('k-ok-y').textContent = y ? y.success : '-';
+  document.getElementById('k-bad-y').textContent = y ? y.failed : '-';
+  const p2 = (n) => String(n).padStart(2,'0');
+  const td = new Date();
+  document.getElementById('kpi-date').textContent = `${td.getFullYear()}/${p2(td.getMonth()+1)}/${p2(td.getDate())}`;
+
+  /* 浏览器状态 */
+  const okChrome = !!wb.chrome?.ok;
+  document.getElementById('chrome-txt').textContent = okChrome ? '运行正常' : '已离线';
+  document.getElementById('chrome-dot').className = okChrome ? 'dot' : 'dot bad';
+  document.getElementById('avg-dur').textContent = wb.avgDurationMs ? fmtDur(wb.avgDurationMs) : '-';
+  document.getElementById('total-tasks').textContent = ov.totals?.total ?? '-';
+
+  /* 平台登录态：/browser/logins → {facebook:'yes'|'no'|'unknown'} */
+  const plats = Object.entries(lg || {});
+  const badCnt = plats.filter(([,v])=>v==='no').length;
+  const unkCnt = plats.filter(([,v])=>v==='unknown').length;
+  document.getElementById('plat-sub').textContent = badCnt ? `${badCnt} 个未登录` : unkCnt ? `${unkCnt} 个未知` : '全部正常';
+  document.getElementById('plat-list').innerHTML = plats.map(([name, v]) => {
+    const cls = v==='yes'?'ok':'bad';
+    const txt = v==='yes'?'● 已登录':v==='no'?'● 未登录':'● 未知';
+    return `<div class="plat-item"><span class="nm">${esc(name)}</span><span class="st ${cls}">${txt}</span></div>`;
+  }).join('');
+
+  /* 趋势（trend[{date,total,success,failed}]） */
+  chTrend.setOption({
+    xAxis:{ data: days.map(d => (d.date||'').slice(5)) },
+    series:[
+      { data: days.map(d => d.success) },
+      { data: days.map(d => d.failed) },
+      { data: days.map(d => (d.total>0) ? Math.round(d.success * 100 / d.total) : null) }
+    ]
+  });
+
+  /* 平台分布环形（byPlatform[{platform,total,success,failed}]） */
+  const platDist = (ov.byPlatform || []).slice().sort((a,b)=>b.total-a.total);
+  chPlat.setOption({
+    series:[{ data: platDist.map(d => ({ name: d.platform, value: d.total })) }],
+    graphic:[{ type:'text', left:'center', top:'36%', style:{ text:String(ov.totals?.total ?? '-'), fill:'#8ec9ff', fontSize:30, fontWeight:700, fontFamily:'Consolas' } }]
+  });
+
+  /* 动作分布条形（byAction[{action,total}]） */
+  const actDist = (ov.byAction || []).slice().sort((a,b)=>b.total-a.total);
+  chAction.setOption({ yAxis:{ data: actDist.map(d=>d.action) }, series:[{ data: actDist.map(d=>d.total) }] });
+
+  /* 成果流（recent[{platform,url,completedAt,durationMs,title,coverUrl,metrics}]） */
+  const prettyUrl = (u) => { try { const x = new URL(u); return (x.pathname + ' ' + x.search).replace(/^\//,'').slice(0, 42) || x.hostname; } catch { return String(u||'').slice(0, 42); } };
+  const ACT_CN = { post:'发布', account:'主页', group:'群组', reel:'短视频', photo:'图片', watch:'观看', live:'直播', search:'搜索' };
+  const recent = (ov.recent || []).slice(0, 6);
+  document.getElementById('feed-sub').textContent = `最近 ${ov.recent?.length || 0} 条`;
+  document.getElementById('feed-list').innerHTML = recent.length ? recent.map(it => {
+    const img = it.coverUrl ? `<img src="${esc(it.coverUrl)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;no-img&quot;>▶</div>'">`
+                            : `<div class="no-img">▶</div>`;
+    const m = it.metrics || {};
+    const metrics = [m.likeCount!=null?`赞 ${m.likeCount}`:'', m.viewCount!=null?`看 ${m.viewCount}`:'', it.durationMs?`耗时 ${fmtDur(it.durationMs)}`:''].filter(Boolean).join(' · ');
+    const act = ACT_CN[it.action] || it.action || '';
+    return `<div class="feed-item">${img}<div class="feed-main">
+      <div class="feed-title">${esc(it.title || prettyUrl(it.url) || '(无标题)')}</div>
+      <div class="feed-meta"><span class="pf">${esc(it.platform||'')} · ${esc(act)}</span><span>${hhmm(it.completedAt)}</span>${metrics?`<span>${esc(metrics)}</span>`:''}</div>
+    </div><span class="feed-status ok">成功</span></div>`;
+  }).join('') : '<div style="color:#5e8ab5;font-size:13px;padding:8px">暂无数据</div>';
+
+  /* 失败原因榜（failures[{code,n,lastAt}]） */
+  const fails = (ov.failures || []).slice(0, 6);
+  document.getElementById('fail-list').innerHTML = fails.length ? fails.map(it =>
+    `<div class="rank-item"><span class="rank-no">${fails.indexOf(it)+1}</span><div class="rank-main">
+     <div class="rank-title">${esc(it.code || 'UNKNOWN')}</div>
+     <div class="rank-sub">最近发生 ${hhmm(it.lastAt)}</div></div>
+     <span class="rank-val">${it.n} 次</span></div>`).join('')
+    : '<div style="color:#5e8ab5;font-size:13px;padding:8px">没有失败任务 🎉</div>';
+}
+
+/* ===== 启动 ===== */
+fitStage(); tickClock(); setInterval(tickClock, 1000);
+initCharts();
+loadOnce();
+setInterval(loadOnce, 30000);
+</script>
+</body>
+</html>

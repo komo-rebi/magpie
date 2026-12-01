@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="system-ui, sans-serif">
+  <rect width="1280" height="800" fill="#f0f2f5"/>
+  <!-- 浏览器顶栏 -->
+  <rect width="1280" height="84" fill="#d8dbe1"/>
+  <circle cx="40" cy="42" r="9" fill="#ff5f57"/><circle cx="68" cy="42" r="9" fill="#febc2e"/><circle cx="96" cy="42" r="9" fill="#28c840"/>
+  <rect x="140" y="22" width="880" height="40" rx="20" fill="#ffffff"/>
+  <text x="170" y="48" font-size="20" fill="#5b6675">facebook.com/groups/magpie-collect/posts</text>
+  <!-- 内容区：帖子卡片 ×3 -->
+  <g>
+    <rect x="60" y="120" width="1160" height="200" rx="12" fill="#ffffff"/>
+    <circle cx="120" cy="180" r="30" fill="#1877f2"/>
+    <text x="125" y="188" font-size="26" fill="#ffffff" text-anchor="middle">M</text>
+    <rect x="170" y="156" width="240" height="20" rx="6" fill="#444a55"/>
+    <rect x="170" y="186" width="150" height="14" rx="5" fill="#9aa3b0"/>
+    <rect x="90" y="216" width="1100" height="18" rx="6" fill="#c9ced8"/>
+    <rect x="90" y="246" width="820" height="18" rx="6" fill="#c9ced8"/>
+    <rect x="90" y="276" width="360" height="18" rx="6" fill="#e2e6ec"/>
+  </g>
+  <g>
+    <rect x="60" y="340" width="1160" height="200" rx="12" fill="#ffffff"/>
+    <circle cx="120" cy="400" r="30" fill="#42b72a"/>
+    <text x="125" y="408" font-size="26" fill="#ffffff" text-anchor="middle">N</text>
+    <rect x="170" y="376" width="200" height="20" rx="6" fill="#444a55"/>
+    <rect x="170" y="406" width="130" height="14" rx="5" fill="#9aa3b0"/>
+    <rect x="90" y="436" width="540" height="84" rx="10" fill="#7fb3ff"/>
+    <rect x="646" y="436" width="544" height="84" rx="10" fill="#a5c8ff"/>
+    <text x="918" y="486" font-size="20" fill="#33517a" text-anchor="middle">media 1280×400</text>
+  </g>
+  <g>
+    <rect x="60" y="560" width="1160" height="180" rx="12" fill="#ffffff"/>
+    <circle cx="120" cy="620" r="30" fill="#ff6d3b"/>
+    <text x="125" y="628" font-size="26" fill="#ffffff" text-anchor="middle">K</text>
+    <rect x="170" y="596" width="260" height="20" rx="6" fill="#444a55"/>
+    <rect x="170" y="626" width="160" height="14" rx="5" fill="#9aa3b0"/>
+    <rect x="90" y="656" width="1040" height="18" rx="6" fill="#c9ced8"/>
+    <rect x="90" y="686" width="700" height="18" rx="6" fill="#c9ced8"/>
+  </g>
+  <!-- 水印 -->
+  <text x="1220" y="780" font-size="18" fill="#9aa3b0" text-anchor="end">mock screenshot · facebook · 1280×800</text>
+</svg>

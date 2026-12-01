@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1793178465091,
+      "tag": "0000_tiresome_callisto",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1793341659764,
+      "tag": "0001_lyrical_harry_osborn",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1793344722731,
+      "tag": "0002_rapid_tyger_tiger",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1793856000000,
+      "tag": "0003_brave_axe_account",
+      "breakpoints": true
+    }
+  ]
+}

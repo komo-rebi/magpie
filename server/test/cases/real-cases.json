@@ -1,0 +1,569 @@
+[
+  {
+    "category": "直播",
+    "platform": "youtube",
+    "kind": "live",
+    "url": "https://www.youtube.com/watch?v=FEZpCAqg3EM",
+    "note": "yt-live"
+  },
+  {
+    "category": "直播",
+    "platform": "youtube",
+    "kind": "live",
+    "url": "https://www.youtube.com/watch?v=2JpFFfRB9G0",
+    "note": "yt-live"
+  },
+  {
+    "category": "直播",
+    "platform": "youtube",
+    "kind": "live",
+    "url": "https://www.youtube.com/watch?v=ZJXU7LA8EAI",
+    "note": "yt-live"
+  },
+  {
+    "category": "直播",
+    "platform": "youtube",
+    "kind": "live",
+    "url": "https://www.youtube.com/watch?v=XBYgepV02ZE",
+    "note": "yt-live"
+  },
+  {
+    "category": "watch",
+    "platform": "facebook",
+    "kind": "watch",
+    "url": "https://www.facebook.com/watch/?v=1435583065245797",
+    "note": "posts-bball"
+  },
+  {
+    "category": "watch",
+    "platform": "youtube",
+    "kind": "watch",
+    "url": "https://www.youtube.com/watch?v=Ja50LAEw3QY",
+    "note": "yt-home"
+  },
+  {
+    "category": "watch",
+    "platform": "youtube",
+    "kind": "watch",
+    "url": "https://www.youtube.com/watch?v=XGxIE1hr0w4",
+    "note": "yt-home"
+  },
+  {
+    "category": "watch",
+    "platform": "youtube",
+    "kind": "watch",
+    "url": "https://www.youtube.com/watch?v=DDxh--eS4u4",
+    "note": "yt-home"
+  },
+  {
+    "category": "watch",
+    "platform": "youtube",
+    "kind": "watch",
+    "url": "https://www.youtube.com/watch?v=boW53RZdeNg",
+    "note": "yt-home"
+  },
+  {
+    "category": "watch",
+    "platform": "youtube",
+    "kind": "watch",
+    "url": "https://www.youtube.com/watch?v=gUgfS1vkMxw",
+    "note": "yt-home"
+  },
+  {
+    "category": "watch",
+    "platform": "youtube",
+    "kind": "watch",
+    "url": "https://www.youtube.com/watch?v=RrESvSRNpeo",
+    "note": "yt-home"
+  },
+  {
+    "category": "watch",
+    "platform": "youtube",
+    "kind": "watch",
+    "url": "https://www.youtube.com/watch?v=KWGhxyu5osA",
+    "note": "yt-home"
+  },
+  {
+    "category": "watch",
+    "platform": "youtube",
+    "kind": "watch",
+    "url": "https://www.youtube.com/watch?v=I6fusvLhyMg",
+    "note": "yt-home"
+  },
+  {
+    "category": "watch",
+    "platform": "youtube",
+    "kind": "watch",
+    "url": "https://www.youtube.com/watch?v=Bcj8Ux1vAQQ",
+    "note": "yt-home"
+  },
+  {
+    "category": "reel",
+    "platform": "youtube",
+    "kind": "reel",
+    "url": "https://www.youtube.com/shorts/XpggrKBK48A",
+    "note": "yt-home"
+  },
+  {
+    "category": "reel",
+    "platform": "instagram",
+    "kind": "reel",
+    "url": "https://www.instagram.com/nba/reel/DXicdtaklS4",
+    "note": "ig-reels"
+  },
+  {
+    "category": "reel",
+    "platform": "facebook",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/1750049146355480",
+    "note": "videos"
+  },
+  {
+    "category": "reel",
+    "platform": "youtube",
+    "kind": "reel",
+    "url": "https://www.youtube.com/shorts/HSvFnBHosdM",
+    "note": "yt-home"
+  },
+  {
+    "category": "reel",
+    "platform": "instagram",
+    "kind": "reel",
+    "url": "https://www.instagram.com/nba/reel/C4zKaNdRT5Y",
+    "note": "ig-reels"
+  },
+  {
+    "category": "reel",
+    "platform": "facebook",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/2335562083857357",
+    "note": "videos"
+  },
+  {
+    "category": "reel",
+    "platform": "youtube",
+    "kind": "reel",
+    "url": "https://www.youtube.com/shorts/V0j5hn4QGG4",
+    "note": "yt-home"
+  },
+  {
+    "category": "reel",
+    "platform": "instagram",
+    "kind": "reel",
+    "url": "https://www.instagram.com/nba/reel/C1ihm2ir54I",
+    "note": "ig-reels"
+  },
+  {
+    "category": "reel",
+    "platform": "facebook",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/1647268889720791",
+    "note": "videos"
+  },
+  {
+    "category": "图片",
+    "platform": "x",
+    "kind": "image",
+    "url": "https://x.com/1104Coralfish/status/2117056218682593631",
+    "note": "home1"
+  },
+  {
+    "category": "图片",
+    "platform": "instagram",
+    "kind": "image",
+    "url": "https://www.instagram.com/p/DeWvB_ZD0Bl",
+    "note": "ig-home"
+  },
+  {
+    "category": "图片",
+    "platform": "x",
+    "kind": "image",
+    "url": "https://x.com/BitcoinAlphaX/status/2117047561835987201",
+    "note": "home1"
+  },
+  {
+    "category": "图片",
+    "platform": "instagram",
+    "kind": "image",
+    "url": "https://www.instagram.com/p/DfMp7V9DzPb",
+    "note": "ig-home"
+  },
+  {
+    "category": "图片",
+    "platform": "x",
+    "kind": "image",
+    "url": "https://x.com/ATEEZofficial/status/2116908459497238845",
+    "note": "home2"
+  },
+  {
+    "category": "图片",
+    "platform": "instagram",
+    "kind": "image",
+    "url": "https://www.instagram.com/p/DfJpBokkWDQ",
+    "note": "ig-home"
+  },
+  {
+    "category": "纯文本",
+    "platform": "facebook",
+    "kind": "text",
+    "url": "https://www.facebook.com/luyao.wang.91964/posts/pfbid08gZsZUM3Bo5A1x6dzqGP4t4eGhcJeDVrBT3aovKfoAHUNY1e2iNrjHpgSuedX7e7l",
+    "note": "user-provided 纯文本（已验证可渲染）"
+  },
+  {
+    "category": "纯文本",
+    "platform": "x",
+    "kind": "text",
+    "url": "https://x.com/elonmusk/status/2116875604889112772",
+    "note": "home2"
+  },
+  {
+    "category": "纯文本",
+    "platform": "threads",
+    "kind": "text",
+    "url": "https://www.threads.com/@hsieh_fuyuan/post/DfJibOyGqdj",
+    "note": "th-home"
+  },
+  {
+    "category": "纯文本",
+    "platform": "reddit",
+    "kind": "text",
+    "url": "https://www.reddit.com/r/sociallycharismatic/comments/1xl69lw/i_sat_alone_at_a_coffee_shop_every_saturday_for_2",
+    "note": "rd-popular"
+  },
+  {
+    "category": "纯文本",
+    "platform": "x",
+    "kind": "text",
+    "url": "https://x.com/Cipher_Revolt/status/2117086209097031994",
+    "note": "x-text"
+  },
+  {
+    "category": "纯文本",
+    "platform": "threads",
+    "kind": "text",
+    "url": "https://www.threads.com/@jingxin_kevin/post/DfMAnpfE-02",
+    "note": "th-home"
+  },
+  {
+    "category": "纯文本",
+    "platform": "reddit",
+    "kind": "text",
+    "url": "https://www.reddit.com/r/BoyDinnerDiaries/comments/1xlgxjn/she_lost_her_engagement_ring_and_i_dont_have_a",
+    "note": "rd-popular"
+  },
+  {
+    "category": "纯文本",
+    "platform": "x",
+    "kind": "text",
+    "url": "https://x.com/LinkXinhX/status/2117086208962785520",
+    "note": "x-text"
+  },
+  {
+    "category": "纯文本",
+    "platform": "threads",
+    "kind": "text",
+    "url": "https://www.threads.com/@mama86856757/post/DfMaFXyo9ue",
+    "note": "th-home"
+  },
+  {
+    "category": "个人主页",
+    "platform": "facebook",
+    "kind": "profile",
+    "url": "https://www.facebook.com/profile.php?id=100074960471024",
+    "note": "posts-bball"
+  },
+  {
+    "category": "个人主页",
+    "platform": "facebook",
+    "kind": "profile",
+    "url": "https://www.facebook.com/profile.php?id=100083451366495",
+    "note": "posts-bball"
+  },
+  {
+    "category": "个人主页",
+    "platform": "facebook",
+    "kind": "profile",
+    "url": "https://www.facebook.com/profile.php?id=100083914474052",
+    "note": "posts-bball"
+  },
+  {
+    "category": "个人主页",
+    "platform": "facebook",
+    "kind": "profile",
+    "url": "https://www.facebook.com/profile.php?id=61590527948307",
+    "note": "posts-travel"
+  },
+  {
+    "category": "个人主页",
+    "platform": "facebook",
+    "kind": "profile",
+    "url": "https://www.facebook.com/profile.php?id=100089798877681",
+    "note": "videos"
+  },
+  {
+    "category": "个人主页",
+    "platform": "facebook",
+    "kind": "profile",
+    "url": "https://www.facebook.com/profile.php?id=61582524346503",
+    "note": "videos"
+  },
+  {
+    "category": "个人主页",
+    "platform": "facebook",
+    "kind": "profile",
+    "url": "https://www.facebook.com/profile.php?id=61594103224199",
+    "note": "videos"
+  },
+  {
+    "category": "个人主页",
+    "platform": "facebook",
+    "kind": "profile",
+    "url": "https://www.facebook.com/profile.php?id=61588389973327",
+    "note": "videos"
+  },
+  {
+    "category": "个人主页",
+    "platform": "facebook",
+    "kind": "profile",
+    "url": "https://www.facebook.com/profile.php?id=61594818947260",
+    "note": "videos"
+  },
+  {
+    "category": "个人主页",
+    "platform": "facebook",
+    "kind": "profile",
+    "url": "https://www.facebook.com/profile.php?id=61576516599191",
+    "note": "videos"
+  },
+  {
+    "category": "个人账号",
+    "platform": "facebook",
+    "kind": "account",
+    "url": "https://www.facebook.com/luyao.wang.91964/",
+    "note": "FB vanity 个人账号（user-provided）"
+  },
+  {
+    "category": "个人账号",
+    "platform": "facebook",
+    "kind": "account",
+    "url": "https://www.facebook.com/zuck/",
+    "note": "FB vanity 个人账号（已验证 Mark Zuckerberg 121M followers）"
+  },
+  {
+    "category": "个人账号",
+    "platform": "x",
+    "kind": "profile",
+    "url": "https://x.com/NBA",
+    "note": "search-user（基线后修正：原为导航/板块页脏数据）"
+  },
+  {
+    "category": "个人账号",
+    "platform": "youtube",
+    "kind": "profile",
+    "url": "https://www.youtube.com/@laozhou77",
+    "note": "yt-home"
+  },
+  {
+    "category": "个人账号",
+    "platform": "threads",
+    "kind": "profile",
+    "url": "https://www.threads.com/@aloofhyena940r7",
+    "note": "th-home"
+  },
+  {
+    "category": "个人账号",
+    "platform": "instagram",
+    "kind": "profile",
+    "url": "https://www.instagram.com/nba/",
+    "note": "ig-boost（基线后修正：原为导航/板块页脏数据）"
+  },
+  {
+    "category": "个人账号",
+    "platform": "x",
+    "kind": "profile",
+    "url": "https://x.com/espn",
+    "note": "search-user（基线后修正：原为导航/板块页脏数据）"
+  },
+  {
+    "category": "个人账号",
+    "platform": "youtube",
+    "kind": "profile",
+    "url": "https://www.youtube.com/@BBC",
+    "note": "yt-home"
+  },
+  {
+    "category": "个人账号",
+    "platform": "threads",
+    "kind": "profile",
+    "url": "https://www.threads.com/@hsieh_fuyuan",
+    "note": "th-home"
+  },
+  {
+    "category": "个人账号",
+    "platform": "instagram",
+    "kind": "profile",
+    "url": "https://www.instagram.com/aloofhyena940r7",
+    "note": "ig-boost"
+  },
+  {
+    "category": "公共主页",
+    "platform": "facebook",
+    "kind": "page",
+    "url": "https://www.facebook.com/friends",
+    "note": "fb-pages"
+  },
+  {
+    "category": "公共主页",
+    "platform": "facebook",
+    "kind": "page",
+    "url": "https://www.facebook.com/marketplace",
+    "note": "fb-pages"
+  },
+  {
+    "category": "公共主页",
+    "platform": "facebook",
+    "kind": "page",
+    "url": "https://www.facebook.com/nba",
+    "note": "known-page name=\"NBA\" social=54M followers"
+  },
+  {
+    "category": "公共主页",
+    "platform": "facebook",
+    "kind": "page",
+    "url": "https://www.facebook.com/NASA",
+    "note": "known-page name=\"NASA - National Aeronautics and Space Admin"
+  },
+  {
+    "category": "公共主页",
+    "platform": "facebook",
+    "kind": "page",
+    "url": "https://www.facebook.com/CNN",
+    "note": "known-page name=\"CNN\" social=null"
+  },
+  {
+    "category": "公共主页",
+    "platform": "facebook",
+    "kind": "page",
+    "url": "https://www.facebook.com/BBCNews",
+    "note": "known-page name=\"BBC News\" social=null"
+  },
+  {
+    "category": "公共主页",
+    "platform": "facebook",
+    "kind": "page",
+    "url": "https://www.facebook.com/espn",
+    "note": "known-page name=\"ESPN\" social=null"
+  },
+  {
+    "category": "公共主页",
+    "platform": "facebook",
+    "kind": "page",
+    "url": "https://www.facebook.com/nfl",
+    "note": "known-page name=\"NFL\" social=null"
+  },
+  {
+    "category": "群组",
+    "platform": "reddit",
+    "kind": "group",
+    "url": "https://www.reddit.com/r/nba",
+    "note": "rd2"
+  },
+  {
+    "category": "群组",
+    "platform": "facebook",
+    "kind": "group",
+    "url": "https://www.facebook.com/search/groups",
+    "note": "posts-bball"
+  },
+  {
+    "category": "群组",
+    "platform": "reddit",
+    "kind": "group",
+    "url": "https://www.reddit.com/r/mildlyinteresting",
+    "note": "rd2"
+  },
+  {
+    "category": "群组",
+    "platform": "facebook",
+    "kind": "group",
+    "url": "https://www.facebook.com/groups/SLnature",
+    "note": "groups"
+  },
+  {
+    "category": "群组",
+    "platform": "reddit",
+    "kind": "group",
+    "url": "https://www.reddit.com/r/AskReddit",
+    "note": "rd2"
+  },
+  {
+    "category": "群组",
+    "platform": "facebook",
+    "kind": "group",
+    "url": "https://www.facebook.com/groups/1772996763015846",
+    "note": "groups"
+  },
+  {
+    "category": "群组",
+    "platform": "reddit",
+    "kind": "group",
+    "url": "https://www.reddit.com/r/lakers",
+    "note": "rd2"
+  },
+  {
+    "category": "群组",
+    "platform": "facebook",
+    "kind": "group",
+    "url": "https://www.facebook.com/groups/2938341839818974",
+    "note": "groups"
+  },
+  {
+    "category": "群组",
+    "platform": "reddit",
+    "kind": "group",
+    "url": "https://www.reddit.com/r/generativeAI",
+    "note": "rd2"
+  },
+  {
+    "category": "image",
+    "platform": "facebook",
+    "kind": "image",
+    "url": "https://www.facebook.com/photo/?fbid=10117988924537821&set=a.941146602501",
+    "note": "real-photo zuck"
+  },
+  {
+    "category": "image",
+    "platform": "facebook",
+    "kind": "image",
+    "url": "https://www.facebook.com/photo/?fbid=10117988914403131&set=a.743613136151",
+    "note": "real-photo feed"
+  },
+  {
+    "category": "text",
+    "platform": "facebook",
+    "kind": "text",
+    "url": "https://www.facebook.com/zuck/posts/pfbid02GaV74WL661MF6zNSmYQvkE9X7Au4gdxm1kRTscG15m8KAD8PQC5ygt5R4vuBjN25l",
+    "note": "real-post zuck"
+  },
+  {
+    "category": "text",
+    "platform": "facebook",
+    "kind": "text",
+    "url": "https://www.facebook.com/zuck/posts/pfbid02J3ZSGPGXHUcV8AAdv3H4KZCTY2wtxHw2jhmakzunFbFHmuohtUtMWZ5t8BN2Qsfsl",
+    "note": "real-post zuck2"
+  },
+  {
+    "category": "video",
+    "platform": "facebook",
+    "kind": "video",
+    "url": "https://www.facebook.com/nba/posts/pfbid02vE2preVyubKqw6JANpXsUmK9VbA6njBGdra82o7CpYujWuhsa5NBj2LXYrYaEWnQl",
+    "note": "real-post nba"
+  },
+  {
+    "category": "reel",
+    "platform": "facebook",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/1682432850129021/",
+    "note": "real-reel"
+  }
+]

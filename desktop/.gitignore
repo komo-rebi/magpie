@@ -1,0 +1,4 @@
+node_modules
+release
+build/server-bundle
+build/node.exe

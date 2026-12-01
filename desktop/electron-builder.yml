@@ -1,0 +1,45 @@
+# store = 不压缩：安装包大（~500MB）但解压纯拷贝秒完成。
+# 默认 maximum(-mx=9) 单线程解压 + Defender 扫描上万小文件，安装要等几分钟；
+# 采集机走内网/共享分发，带宽不是瓶颈，安装体验优先。
+compression: store
+appId: com.magpie.collector
+productName: Magpie Collector
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - package.json
+extraResources:
+  # 应用图标（托盘/窗口用；electron-builder 同时拿 build/icon.ico 做 exe/安装包图标）
+  - from: build/icon.ico
+    to: icon.ico
+  # 内嵌 Node 运行时：ABI 与开发编译的原生模块一致（免 electron-rebuild）
+  - from: build/node.exe
+    to: node.exe
+  # 采集核心：server 产物 + 运行时依赖
+  # pnpm deploy 实体化副本（dist + 全量 node_modules，含 workspace 依赖与原生模块二进制）
+  # 依赖树单档案（NSIS 逐文件拷上万小文件是"安装卡一半"的根因；首启由 main.ts 解包）
+  - from: build/server.pak
+    to: server.pak
+  - from: build/server-bundle/dist
+    to: server/dist
+  - from: build/server-bundle/package.json
+    to: server/package.json
+  - from: build/server-bundle/drizzle
+    to: server/drizzle
+  - from: ../ui
+    to: ui
+nsis:
+  # 引导式安装（欢迎页/选目录/带明细的进度页/完成页）：用户全程知道装的是什么、
+  # 进行到哪（oneClick 静默式只有一个光进度条，用户实测反馈"不知道在干什么"）
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: always
+  runAfterFinish: true
+  include: build/installer.nsh
+  artifactName: MagpieCollector-Setup-${version}.exe
+publish:
+  provider: generic
+  url: http://UPDATE_FEED_PLACEHOLDER/magpie-collector

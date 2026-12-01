@@ -1,0 +1,1202 @@
+{
+ "startedAt": 1793881931258,
+ "finishedAt": 1793883706011,
+ "matrix": {
+  "facebook/group": {
+   "total": 10,
+   "success": 9,
+   "failed": 1,
+   "errCodes": {
+    "SCRIPT_FAILED": 1
+   }
+  },
+  "facebook/account": {
+   "total": 10,
+   "success": 10,
+   "failed": 0,
+   "errCodes": {}
+  },
+  "facebook/post": {
+   "total": 10,
+   "success": 10,
+   "failed": 0,
+   "errCodes": {
+    "EXTRACT_ERROR": 1
+   }
+  },
+  "x/post": {
+   "total": 10,
+   "success": 9,
+   "failed": 1,
+   "errCodes": {
+    "SCRIPT_FAILED": 1
+   }
+  },
+  "x/account": {
+   "total": 8,
+   "success": 4,
+   "failed": 4,
+   "errCodes": {
+    "LOGIN_REQUIRED": 4
+   }
+  },
+  "reddit/post": {
+   "total": 10,
+   "success": 0,
+   "failed": 10,
+   "errCodes": {
+    "EXTRACT_ERROR": 9,
+    "SCRIPT_FAILED": 1
+   }
+  },
+  "reddit/account": {
+   "total": 4,
+   "success": 0,
+   "failed": 4,
+   "errCodes": {
+    "SCRIPT_FAILED": 3,
+    "EXTRACT_ERROR": 1
+   }
+  },
+  "reddit/group": {
+   "total": 10,
+   "success": 0,
+   "failed": 10,
+   "errCodes": {
+    "SCRIPT_FAILED": 9,
+    "EXTRACT_ERROR": 1
+   }
+  },
+  "youtube/account": {
+   "total": 9,
+   "success": 9,
+   "failed": 0,
+   "errCodes": {}
+  },
+  "instagram/post": {
+   "total": 10,
+   "success": 10,
+   "failed": 0,
+   "errCodes": {}
+  },
+  "instagram/account": {
+   "total": 3,
+   "success": 2,
+   "failed": 1,
+   "errCodes": {
+    "SCRIPT_FAILED": 1
+   }
+  },
+  "threads/account": {
+   "total": 10,
+   "success": 10,
+   "failed": 0,
+   "errCodes": {}
+  },
+  "youtube/post": {
+   "total": 10,
+   "success": 10,
+   "failed": 0,
+   "errCodes": {
+    "EXTRACT_ERROR": 4
+   }
+  },
+  "threads/post": {
+   "total": 7,
+   "success": 7,
+   "failed": 0,
+   "errCodes": {}
+  }
+ },
+ "jobs": [
+  {
+   "platform": "facebook",
+   "action": "group",
+   "url": "https://www.facebook.com/groups/categories/",
+   "taskId": "fb-grp-20261105-203120-p3-7498",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793881931260
+  },
+  {
+   "platform": "facebook",
+   "action": "group",
+   "url": "https://www.facebook.com/groups/musicmapsofficial/",
+   "taskId": "fb-grp-20261105-203121-p3-7479",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793881931263
+  },
+  {
+   "platform": "facebook",
+   "action": "group",
+   "url": "https://www.facebook.com/groups/1486120452463989/",
+   "taskId": "fb-grp-20261105-203121-p3-d49b",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793881931264
+  },
+  {
+   "platform": "facebook",
+   "action": "group",
+   "url": "https://www.facebook.com/groups/2938341839818974/",
+   "taskId": "fb-grp-20261105-203121-p3-3fa3",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793881931265
+  },
+  {
+   "platform": "facebook",
+   "action": "group",
+   "url": "https://www.facebook.com/groups/shareyourmusicmembers/",
+   "taskId": "fb-grp-20261105-203122-p3-819c",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793881947618
+  },
+  {
+   "platform": "facebook",
+   "action": "group",
+   "url": "https://www.facebook.com/groups/ThePhotoGraphy360/",
+   "taskId": "fb-grp-20261105-203122-p3-94a8",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793881963845
+  },
+  {
+   "platform": "facebook",
+   "action": "group",
+   "url": "https://www.facebook.com/groups/beginnersphotographygroup/",
+   "taskId": "fb-grp-20261105-203123-p3-ed07",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793881980061
+  },
+  {
+   "platform": "facebook",
+   "action": "group",
+   "url": "https://www.facebook.com/groups/452186366860789/",
+   "taskId": "fb-grp-20261105-203123-p3-3fbc",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793881988191
+  },
+  {
+   "platform": "facebook",
+   "action": "group",
+   "url": "https://www.facebook.com/groups/153339195098414/",
+   "taskId": "fb-grp-20261105-203123-p3-26f4",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793881988192
+  },
+  {
+   "platform": "facebook",
+   "action": "group",
+   "url": "https://www.facebook.com/groups/Support.Photography/",
+   "taskId": "fb-grp-20261105-203124-p3-50b2",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793881988193
+  },
+  {
+   "platform": "facebook",
+   "action": "account",
+   "url": "https://www.facebook.com/notifications/",
+   "taskId": "fb-acct-20261105-203124-p3-88e4",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882004469
+  },
+  {
+   "platform": "facebook",
+   "action": "account",
+   "url": "https://www.facebook.com/afad/",
+   "taskId": "fb-acct-20261105-203125-p3-df23",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882012586
+  },
+  {
+   "platform": "facebook",
+   "action": "account",
+   "url": "https://www.facebook.com/profile.php/",
+   "taskId": "fb-acct-20261105-203125-p3-32af",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882020689
+  },
+  {
+   "platform": "facebook",
+   "action": "account",
+   "url": "https://www.facebook.com/rifazofficial/",
+   "taskId": "fb-acct-20261105-203126-p3-94cb",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882020691
+  },
+  {
+   "platform": "facebook",
+   "action": "account",
+   "url": "https://www.facebook.com/taburnokofficial/",
+   "taskId": "fb-acct-20261105-203126-p3-152a",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882020693
+  },
+  {
+   "platform": "facebook",
+   "action": "account",
+   "url": "https://www.facebook.com/Xaudriaofficial/",
+   "taskId": "fb-acct-20261105-203126-p3-f1bd",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882028797
+  },
+  {
+   "platform": "facebook",
+   "action": "account",
+   "url": "https://www.facebook.com/benkilnerofficial/",
+   "taskId": "fb-acct-20261105-203127-p3-5203",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882028798
+  },
+  {
+   "platform": "facebook",
+   "action": "account",
+   "url": "https://www.facebook.com/OfficialPSL/",
+   "taskId": "fb-acct-20261105-203127-p3-8ca0",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882028799
+  },
+  {
+   "platform": "facebook",
+   "action": "account",
+   "url": "https://www.facebook.com/Anuraniofficial2/",
+   "taskId": "fb-acct-20261105-203128-p3-3e46",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882036909
+  },
+  {
+   "platform": "facebook",
+   "action": "account",
+   "url": "https://www.facebook.com/simunnaofficialpage/",
+   "taskId": "fb-acct-20261105-203128-p3-f0e0",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882036911
+  },
+  {
+   "platform": "facebook",
+   "action": "post",
+   "url": "https://www.facebook.com/groups/291053670994201/posts/28227246296948230/",
+   "taskId": "fb-post-20261105-203128-p3-ca7f",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882045042
+  },
+  {
+   "platform": "facebook",
+   "action": "post",
+   "url": "https://www.facebook.com/groups/291053670994201/posts/28228305410175652/",
+   "taskId": "fb-post-20261105-203129-p3-1583",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882061197
+  },
+  {
+   "platform": "facebook",
+   "action": "post",
+   "url": "https://www.facebook.com/groups/291053670994201/posts/28186467421026118/",
+   "taskId": "fb-post-20261105-203129-p3-c1db",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882077369
+  },
+  {
+   "platform": "facebook",
+   "action": "post",
+   "url": "https://www.facebook.com/groups/291053670994201/posts/28270190152653844/",
+   "taskId": "fb-post-20261105-203130-p3-d72a",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882085463
+  },
+  {
+   "platform": "facebook",
+   "action": "post",
+   "url": "https://www.facebook.com/groups/291053670994201/posts/28227085130297680/",
+   "taskId": "fb-post-20261105-203130-p3-056b",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882101669
+  },
+  {
+   "platform": "facebook",
+   "action": "post",
+   "url": "https://www.facebook.com/groups/291053670994201/posts/28228305413508985/",
+   "taskId": "fb-post-20261105-203131-p3-abb8",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882109752
+  },
+  {
+   "platform": "facebook",
+   "action": "post",
+   "url": "https://www.facebook.com/groups/291053670994201/posts/28213902588282601/",
+   "taskId": "fb-post-20261105-203131-p3-5744",
+   "status": "success",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793882174621
+  },
+  {
+   "platform": "facebook",
+   "action": "post",
+   "url": "https://www.facebook.com/groups/291053670994201/posts/25803934622612755/",
+   "taskId": "fb-post-20261105-203131-p3-eb07",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882182721
+  },
+  {
+   "platform": "facebook",
+   "action": "post",
+   "url": "https://www.facebook.com/groups/291053670994201/posts/28189586510714209/",
+   "taskId": "fb-post-20261105-203132-p3-0c61",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882182722
+  },
+  {
+   "platform": "facebook",
+   "action": "post",
+   "url": "https://www.facebook.com/groups/291053670994201/posts/28217340664605460/",
+   "taskId": "fb-post-20261105-203132-p3-3d5c",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882190793
+  },
+  {
+   "platform": "x",
+   "action": "post",
+   "url": "https://x.com/SwingTraderAdi/status/2118035317689369086",
+   "taskId": "x-post-20261105-203133-p3-3039",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882198864
+  },
+  {
+   "platform": "x",
+   "action": "post",
+   "url": "https://x.com/Chidinm36634969/status/2118299143160385759",
+   "taskId": "x-post-20261105-203133-p3-af51",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882198865
+  },
+  {
+   "platform": "x",
+   "action": "post",
+   "url": "https://x.com/1DAVID92/status/2118026371092127943",
+   "taskId": "x-post-20261105-203133-p3-ebd5",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882206963
+  },
+  {
+   "platform": "x",
+   "action": "post",
+   "url": "https://x.com/ideeleradio/status/2118029315984310529",
+   "taskId": "x-post-20261105-203134-p3-7992",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882206965
+  },
+  {
+   "platform": "x",
+   "action": "post",
+   "url": "https://x.com/Rainmaker1973/status/2118010808760234234",
+   "taskId": "x-post-20261105-203134-p3-9622",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882206966
+  },
+  {
+   "platform": "x",
+   "action": "post",
+   "url": "https://x.com/xiam007/status/2117978872100606178",
+   "taskId": "x-post-20261105-203135-p3-1212",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882215040
+  },
+  {
+   "platform": "x",
+   "action": "post",
+   "url": "https://x.com/Lily_Ph1llips/status/2118260410218606717",
+   "taskId": "x-post-20261105-203135-p3-0035",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882239320
+  },
+  {
+   "platform": "x",
+   "action": "post",
+   "url": "https://x.com/EarthDesires/status/2118215241054216283",
+   "taskId": "x-post-20261105-203136-p3-6397",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882239321
+  },
+  {
+   "platform": "x",
+   "action": "post",
+   "url": "https://x.com/alcaldiagye/status/2118166592789827839",
+   "taskId": "x-post-20261105-203136-p3-c3aa",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882247412
+  },
+  {
+   "platform": "x",
+   "action": "post",
+   "url": "https://x.com/FikarNotMansi/status/2118250387945947624",
+   "taskId": "x-post-20261105-203136-p3-a38c",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882247426
+  },
+  {
+   "platform": "x",
+   "action": "account",
+   "url": "https://x.com/home",
+   "taskId": "x-acct-20261105-203137-p3-88d7",
+   "status": "failed",
+   "error": "LOGIN_REQUIRED",
+   "doneAt": 1793882312069
+  },
+  {
+   "platform": "x",
+   "action": "account",
+   "url": "https://x.com/explore",
+   "taskId": "x-acct-20261105-203137-p3-bbd3",
+   "status": "failed",
+   "error": "LOGIN_REQUIRED",
+   "doneAt": 1793882376673
+  },
+  {
+   "platform": "x",
+   "action": "account",
+   "url": "https://x.com/notifications",
+   "taskId": "x-acct-20261105-203138-p3-b5ea",
+   "status": "failed",
+   "error": "LOGIN_REQUIRED",
+   "doneAt": 1793882441357
+  },
+  {
+   "platform": "x",
+   "action": "account",
+   "url": "https://x.com/yikesaiaokock",
+   "taskId": "x-acct-20261105-203138-p3-d6ce",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882449453
+  },
+  {
+   "platform": "x",
+   "action": "account",
+   "url": "https://x.com/search",
+   "taskId": "x-acct-20261105-203139-p3-a119",
+   "status": "failed",
+   "error": "LOGIN_REQUIRED",
+   "doneAt": 1793882514061
+  },
+  {
+   "platform": "x",
+   "action": "account",
+   "url": "https://x.com/kanyewest",
+   "taskId": "x-acct-20261105-203139-p3-40a3",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882514064
+  },
+  {
+   "platform": "x",
+   "action": "account",
+   "url": "https://x.com/realDonaldTrump",
+   "taskId": "x-acct-20261105-203139-p3-b673",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882514071
+  },
+  {
+   "platform": "x",
+   "action": "account",
+   "url": "https://x.com/crumbl",
+   "taskId": "x-acct-20261105-203140-p3-5d5f",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793882522162
+  },
+  {
+   "platform": "reddit",
+   "action": "post",
+   "url": "https://www.reddit.comhttps://www.reddit.com/r/BoyDinnerDiaries/comments/1xoatqp/fiancé_wants_a_month_break_no_contact_i_am/",
+   "taskId": "rd-post-20261105-203140-p3-813d",
+   "status": "failed",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793882538314
+  },
+  {
+   "platform": "reddit",
+   "action": "post",
+   "url": "https://www.reddit.comhttps://www.reddit.com/r/AskReddit/comments/1xo67yc/what_sport_do_you_think_will_be_dead_in_50_years/",
+   "taskId": "rd-post-20261105-203141-p3-82f4",
+   "status": "failed",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793882554502
+  },
+  {
+   "platform": "reddit",
+   "action": "post",
+   "url": "https://www.reddit.comhttps://www.reddit.com/r/Infuriating/comments/1xnuobn/bully_gets_a_beating_by_someone_her_own_size/",
+   "taskId": "rd-post-20261105-203141-p3-e647",
+   "status": "failed",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793882570690
+  },
+  {
+   "platform": "reddit",
+   "action": "post",
+   "url": "https://www.reddit.comhttps://www.reddit.com/r/NoStupidQuestions/comments/1xntur4/why_is_elon_frantically_deleting_some_of_his/",
+   "taskId": "rd-post-20261105-203142-p3-2b6f",
+   "status": "failed",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793882586862
+  },
+  {
+   "platform": "reddit",
+   "action": "post",
+   "url": "https://www.reddit.comhttps://www.reddit.com/r/tifu/comments/1xo3m79/tifu_by_submitting_a_fake_job_application_to_my/",
+   "taskId": "rd-post-20261105-203142-p3-9ceb",
+   "status": "failed",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793882611143
+  },
+  {
+   "platform": "reddit",
+   "action": "post",
+   "url": "https://www.reddit.com/r/tifu/comments/1xo3m79/tifu_by_submitting_a_fake_job_application_to_my/",
+   "taskId": "rd-post-20261105-203142-p3-a8a4",
+   "status": "failed",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793882635348
+  },
+  {
+   "platform": "reddit",
+   "action": "post",
+   "url": "https://www.reddit.comhttps://www.reddit.com/r/aviation/comments/1xoasxk/isnt_this_risky/",
+   "taskId": "rd-post-20261105-203143-p3-d69d",
+   "status": "failed",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793882651526
+  },
+  {
+   "platform": "reddit",
+   "action": "post",
+   "url": "https://www.reddit.comhttps://www.reddit.com/r/AmITheJerk/comments/1xo304v/am_i_the_jerk_for_telling_my_friend_his_wife/",
+   "taskId": "rd-post-20261105-203143-p3-58be",
+   "status": "failed",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793882667662
+  },
+  {
+   "platform": "reddit",
+   "action": "post",
+   "url": "https://www.reddit.com/r/AmITheJerk/comments/1xo304v/am_i_the_jerk_for_telling_my_friend_his_wife/",
+   "taskId": "rd-post-20261105-203144-p3-be9b",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882691849
+  },
+  {
+   "platform": "reddit",
+   "action": "post",
+   "url": "https://www.reddit.comhttps://www.reddit.com/r/mildlyinteresting/comments/1xoeacn/the_way_the_dents_on_my_garage_fridge_line_up/",
+   "taskId": "rd-post-20261105-203144-p3-f83d",
+   "status": "failed",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793882707978
+  },
+  {
+   "platform": "reddit",
+   "action": "account",
+   "url": "https://www.reddit.com/user/shopify/",
+   "taskId": "rd-acct-20261105-203144-p3-7d66",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882732186
+  },
+  {
+   "platform": "reddit",
+   "action": "account",
+   "url": "https://www.reddit.com/user/powerfulsites/",
+   "taskId": "rd-acct-20261105-203145-p3-0e0d",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882748377
+  },
+  {
+   "platform": "reddit",
+   "action": "account",
+   "url": "https://www.reddit.com/user/bens-list/",
+   "taskId": "rd-acct-20261105-203145-p3-dd49",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882772625
+  },
+  {
+   "platform": "reddit",
+   "action": "account",
+   "url": "https://www.reddit.com/user/adobe/",
+   "taskId": "rd-acct-20261105-203146-p3-c69b",
+   "status": "failed",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793882796841
+  },
+  {
+   "platform": "reddit",
+   "action": "group",
+   "url": "https://www.reddit.com/r/AmITheJerk/",
+   "taskId": "rd-grp-20261105-203146-p3-0b87",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882812977
+  },
+  {
+   "platform": "reddit",
+   "action": "group",
+   "url": "https://www.reddit.com/r/interesting/",
+   "taskId": "rd-grp-20261105-203147-p3-3ea9",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882837215
+  },
+  {
+   "platform": "reddit",
+   "action": "group",
+   "url": "https://www.reddit.com/r/Infuriating/",
+   "taskId": "rd-grp-20261105-203147-p3-51b0",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882861413
+  },
+  {
+   "platform": "reddit",
+   "action": "group",
+   "url": "https://www.reddit.com/r/tifu/",
+   "taskId": "rd-grp-20261105-203147-p3-9676",
+   "status": "failed",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793882877562
+  },
+  {
+   "platform": "reddit",
+   "action": "group",
+   "url": "https://www.reddit.com/r/interestingasfuck/",
+   "taskId": "rd-grp-20261105-203148-p3-74b3",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882901792
+  },
+  {
+   "platform": "reddit",
+   "action": "group",
+   "url": "https://www.reddit.com/r/AskReddit/",
+   "taskId": "rd-grp-20261105-203148-p3-3ff1",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882925997
+  },
+  {
+   "platform": "reddit",
+   "action": "group",
+   "url": "https://www.reddit.com/r/mildlyinfuriating/",
+   "taskId": "rd-grp-20261105-203149-p3-2108",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882942110
+  },
+  {
+   "platform": "reddit",
+   "action": "group",
+   "url": "https://www.reddit.com/r/GirlDinnerDiaries/",
+   "taskId": "rd-grp-20261105-203149-p3-daed",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882966347
+  },
+  {
+   "platform": "reddit",
+   "action": "group",
+   "url": "https://www.reddit.com/r/SipsTea/",
+   "taskId": "rd-grp-20261105-203149-p3-1588",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793882990529
+  },
+  {
+   "platform": "reddit",
+   "action": "group",
+   "url": "https://www.reddit.com/r/TikTokCringe/",
+   "taskId": "rd-grp-20261105-203150-p3-5a17",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793883014712
+  },
+  {
+   "platform": "youtube",
+   "action": "account",
+   "url": "https://www.youtube.com/@NBCNews",
+   "taskId": "yt-acct-20261105-203150-p3-d35d",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883022764
+  },
+  {
+   "platform": "youtube",
+   "action": "account",
+   "url": "https://www.youtube.com/@ABCNews",
+   "taskId": "yt-acct-20261105-203151-p3-ef50",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883038893
+  },
+  {
+   "platform": "youtube",
+   "action": "account",
+   "url": "https://www.youtube.com/@CNN",
+   "taskId": "yt-acct-20261105-203151-p3-da2f",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883054993
+  },
+  {
+   "platform": "youtube",
+   "action": "account",
+   "url": "https://www.youtube.com/@CBSEveningNews",
+   "taskId": "yt-acct-20261105-203152-p3-8ec4",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883071093
+  },
+  {
+   "platform": "youtube",
+   "action": "account",
+   "url": "https://www.youtube.com/@FoxNews",
+   "taskId": "yt-acct-20261105-203152-p3-de70",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883079148
+  },
+  {
+   "platform": "youtube",
+   "action": "account",
+   "url": "https://www.youtube.com/@abcnewsaustralia",
+   "taskId": "yt-acct-20261105-203152-p3-e33d",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883095228
+  },
+  {
+   "platform": "youtube",
+   "action": "account",
+   "url": "https://www.youtube.com/@BBCNews",
+   "taskId": "yt-acct-20261105-203153-p3-a4ac",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883111330
+  },
+  {
+   "platform": "youtube",
+   "action": "account",
+   "url": "https://www.youtube.com/@dwnews",
+   "taskId": "yt-acct-20261105-203153-p3-988e",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883127410
+  },
+  {
+   "platform": "youtube",
+   "action": "account",
+   "url": "https://www.youtube.com/@ITVNews",
+   "taskId": "yt-acct-20261105-203154-p3-db93",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883143529
+  },
+  {
+   "platform": "instagram",
+   "action": "post",
+   "url": "https://www.instagram.com/p/DfW34MtkoCD//",
+   "taskId": "ig-post-20261105-203154-p3-6f90",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883159605
+  },
+  {
+   "platform": "instagram",
+   "action": "post",
+   "url": "https://www.instagram.com/p/DfPH_H2iJf3//",
+   "taskId": "ig-post-20261105-203154-p3-e3a6",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883167649
+  },
+  {
+   "platform": "instagram",
+   "action": "post",
+   "url": "https://www.instagram.com/p/DcvcD4IMH6B//",
+   "taskId": "ig-post-20261105-203155-p3-ff3f",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883183715
+  },
+  {
+   "platform": "instagram",
+   "action": "post",
+   "url": "https://www.instagram.com/p/De4TMqTDcZn//",
+   "taskId": "ig-post-20261105-203155-p3-e271",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883199799
+  },
+  {
+   "platform": "instagram",
+   "action": "post",
+   "url": "https://www.instagram.com/p/DfMvedCEgqm//",
+   "taskId": "ig-post-20261105-203156-p3-3ecc",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883215902
+  },
+  {
+   "platform": "instagram",
+   "action": "post",
+   "url": "https://www.instagram.com/p/DfHr4iQzYq7//",
+   "taskId": "ig-post-20261105-203156-p3-0622",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883223930
+  },
+  {
+   "platform": "instagram",
+   "action": "post",
+   "url": "https://www.instagram.com/p/DfH4_36DoTh//",
+   "taskId": "ig-post-20261105-203157-p3-d92a",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883239994
+  },
+  {
+   "platform": "instagram",
+   "action": "post",
+   "url": "https://www.instagram.com/p/Dcnp3KDxUB2//",
+   "taskId": "ig-post-20261105-203157-p3-4410",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883256091
+  },
+  {
+   "platform": "instagram",
+   "action": "post",
+   "url": "https://www.instagram.com/p/DfMSW8Ixq9G//",
+   "taskId": "ig-post-20261105-203157-p3-9eb1",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883272206
+  },
+  {
+   "platform": "instagram",
+   "action": "post",
+   "url": "https://www.instagram.com/p/Det_H_ZNi25//",
+   "taskId": "ig-post-20261105-203158-p3-edb2",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883280250
+  },
+  {
+   "platform": "instagram",
+   "action": "account",
+   "url": "https://www.instagram.com/reels/",
+   "taskId": "ig-acct-20261105-203158-p3-dcb9",
+   "status": "failed",
+   "error": "SCRIPT_FAILED",
+   "doneAt": 1793883360613
+  },
+  {
+   "platform": "instagram",
+   "action": "account",
+   "url": "https://www.instagram.com/aloofhyena940r7/",
+   "taskId": "ig-acct-20261105-203159-p3-91c4",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883376721
+  },
+  {
+   "platform": "instagram",
+   "action": "account",
+   "url": "https://www.instagram.com/popular/",
+   "taskId": "ig-acct-20261105-203159-p3-b20e",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883384743
+  },
+  {
+   "platform": "threads",
+   "action": "account",
+   "url": "https://www.threads.net/@barkleyhsiao",
+   "taskId": "th-acct-20261105-203200-p3-e753",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883400838
+  },
+  {
+   "platform": "threads",
+   "action": "account",
+   "url": "https://www.threads.net/@mirror_media",
+   "taskId": "th-acct-20261105-203200-p3-26f3",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883416893
+  },
+  {
+   "platform": "threads",
+   "action": "account",
+   "url": "https://www.threads.net/@chien___158",
+   "taskId": "th-acct-20261105-203200-p3-3a8f",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883432944
+  },
+  {
+   "platform": "threads",
+   "action": "account",
+   "url": "https://www.threads.net/@tyc.13",
+   "taskId": "th-acct-20261105-203201-p3-6292",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883449028
+  },
+  {
+   "platform": "threads",
+   "action": "account",
+   "url": "https://www.threads.net/@tiger.0225",
+   "taskId": "th-acct-20261105-203201-p3-3d47",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883457066
+  },
+  {
+   "platform": "threads",
+   "action": "account",
+   "url": "https://www.threads.net/@qqt1110",
+   "taskId": "th-acct-20261105-203202-p3-4b46",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883473125
+  },
+  {
+   "platform": "threads",
+   "action": "account",
+   "url": "https://www.threads.net/@liuliuselect.co",
+   "taskId": "th-acct-20261105-203202-p3-b903",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883489205
+  },
+  {
+   "platform": "threads",
+   "action": "account",
+   "url": "https://www.threads.net/@kiwi_music720",
+   "taskId": "th-acct-20261105-203202-p3-6317",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883505245
+  },
+  {
+   "platform": "threads",
+   "action": "account",
+   "url": "https://www.threads.net/@huanggx1108",
+   "taskId": "th-acct-20261105-203203-p3-f526",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883521298
+  },
+  {
+   "platform": "threads",
+   "action": "account",
+   "url": "https://www.threads.net/@winny8596",
+   "taskId": "th-acct-20261105-203203-p3-9ef4",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883537350
+  },
+  {
+   "platform": "youtube",
+   "action": "post",
+   "url": "https://www.youtube.com/watch?v=ID6zwXCEC5A",
+   "taskId": "yt-post-20261105-203204-p3-bd54",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883537352
+  },
+  {
+   "platform": "youtube",
+   "action": "post",
+   "url": "https://www.youtube.com/watch?v=Tm-ivbDzBt8",
+   "taskId": "yt-post-20261105-203204-p3-0db8",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883545398
+  },
+  {
+   "platform": "youtube",
+   "action": "post",
+   "url": "https://www.youtube.com/watch?v=AbAcV-ODpr8",
+   "taskId": "yt-post-20261105-203204-p3-c854",
+   "status": "success",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793883553428
+  },
+  {
+   "platform": "youtube",
+   "action": "post",
+   "url": "https://www.youtube.com/watch?v=rFZHOHl-L8A",
+   "taskId": "yt-post-20261105-203205-p3-a521",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883553430
+  },
+  {
+   "platform": "youtube",
+   "action": "post",
+   "url": "https://www.youtube.com/watch?v=9m1ZJHhUVSs",
+   "taskId": "yt-post-20261105-203205-p3-4b00",
+   "status": "success",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793883569477
+  },
+  {
+   "platform": "youtube",
+   "action": "post",
+   "url": "https://www.youtube.com/watch?v=M7IFXSae2Wg",
+   "taskId": "yt-post-20261105-203206-p3-f010",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883577502
+  },
+  {
+   "platform": "youtube",
+   "action": "post",
+   "url": "https://www.youtube.com/watch?v=p69iXSTpx_4",
+   "taskId": "yt-post-20261105-203206-p3-e2bb",
+   "status": "success",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793883585534
+  },
+  {
+   "platform": "youtube",
+   "action": "post",
+   "url": "https://www.youtube.com/watch?v=trFiGK8LvyM",
+   "taskId": "yt-post-20261105-203207-p3-c39e",
+   "status": "success",
+   "error": "EXTRACT_ERROR",
+   "doneAt": 1793883593563
+  },
+  {
+   "platform": "youtube",
+   "action": "post",
+   "url": "https://www.youtube.com/watch?v=j_KaDFo4Dz8",
+   "taskId": "yt-post-20261105-203207-p3-e839",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883601583
+  },
+  {
+   "platform": "youtube",
+   "action": "post",
+   "url": "https://www.youtube.com/watch?v=jx2hkputrFk",
+   "taskId": "yt-post-20261105-203207-p3-6755",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883609607
+  },
+  {
+   "platform": "threads",
+   "action": "post",
+   "url": "https://www.threads.net/@whiskey_food_vlog/post/DfU0EDaE8Oi",
+   "taskId": "th-post-20261105-203208-p3-222d",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883617645
+  },
+  {
+   "platform": "threads",
+   "action": "post",
+   "url": "https://www.threads.net/@huda_motor/post/DfUu6BOgcux",
+   "taskId": "th-post-20261105-203208-p3-b119",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883633691
+  },
+  {
+   "platform": "threads",
+   "action": "post",
+   "url": "https://www.threads.net/@huda_motor/post/DfUu6BOgcux/media",
+   "taskId": "th-post-20261105-203209-p3-e869",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883649872
+  },
+  {
+   "platform": "threads",
+   "action": "post",
+   "url": "https://www.threads.net/@delphineyofan88/post/DfUjMRHD3yT",
+   "taskId": "th-post-20261105-203209-p3-0d99",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883665939
+  },
+  {
+   "platform": "threads",
+   "action": "post",
+   "url": "https://www.threads.net/@delphineyofan88/post/DfUjMRHD3yT/media",
+   "taskId": "th-post-20261105-203210-p3-5c01",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883681965
+  },
+  {
+   "platform": "threads",
+   "action": "post",
+   "url": "https://www.threads.net/@ling20231/post/DfWBtLkFEb-",
+   "taskId": "th-post-20261105-203210-p3-c428",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883697996
+  },
+  {
+   "platform": "threads",
+   "action": "post",
+   "url": "https://www.threads.net/@qzxnn_8/post/DfU56owD1v5",
+   "taskId": "th-post-20261105-203210-p3-1d1f",
+   "status": "success",
+   "error": null,
+   "doneAt": 1793883706010
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@magpie-collector/hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "采集调度中心：目标/计划/编排/落库/分发/账号中心",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "migrate": "tsx src/migrate.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@magpie-collector/contract": "workspace:*",
+    "fastify": "^5.6.2",
+    "kafkajs": "^2.2.4",
+    "mysql2": "^3.15.4",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

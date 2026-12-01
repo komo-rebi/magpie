@@ -1,0 +1,12 @@
+{
+  "proxy": "",
+  "chromePath": "",
+  "autoCleanDays": 0,
+  "updateFeedUrl": "",
+  "apiToken": "",
+  "kafkaEnabled": false,
+  "kafkaBrokers": "",
+  "kafkaTopicPrefix": "magpie",
+  "kafkaNodeId": "",
+  "agentFallback": false
+}

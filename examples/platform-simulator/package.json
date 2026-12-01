@@ -1,0 +1,10 @@
+{
+  "name": "@magpie/hb-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "hb 业务侧调用模拟器：走 Kafka 队列下发采集任务并等待终态，模拟 hb-ultra 对 magpie-collector 的真实调用时序",
+  "main": "index.cjs",
+  "scripts": {
+    "start": "node index.cjs"
+  }
+}

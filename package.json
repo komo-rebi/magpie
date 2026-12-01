@@ -1,0 +1,17 @@
+{
+  "name": "magpie-collector",
+  "private": true,
+  "version": "0.1.0",
+  "description": "自建采集平台：pi-agent 引擎驱动本机 Chrome 采集三件套（account/group/post）",
+  "scripts": {
+    "build": "pnpm -r --workspace-concurrency=1 run build",
+    "test": "pnpm -r run test",
+    "dev:server": "pnpm --filter @magpie-collector/server dev",
+    "start:server": "pnpm --filter @magpie-collector/server start",
+    "dev:web": "pnpm --filter @magpie-collector/web dev",
+    "build:web": "pnpm --filter @magpie-collector/web build"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,812 @@
+[
+ {
+  "category": "直播",
+  "url": "https://www.facebook.com/watch/live",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-fd0b",
+  "status": "failed",
+  "error": "SCRIPT_FAILED",
+  "resultRef": null
+ },
+ {
+  "category": "直播",
+  "url": "https://www.tiktok.com/live/following",
+  "platform": "tiktok",
+  "taskId": "tt-post-20261102-131147-p3-d79f",
+  "status": "failed",
+  "error": "TARGET_INVALID",
+  "resultRef": null
+ },
+ {
+  "category": "直播",
+  "url": "https://www.youtube.com/watch?v=FEZpCAqg3EM",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-a706",
+  "status": "success",
+  "error": "EXTRACT_ERROR",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-a706/result.json"
+ },
+ {
+  "category": "直播",
+  "url": "https://www.tiktok.com/live/gaming",
+  "platform": "tiktok",
+  "taskId": "tt-post-20261102-131147-p3-61e7",
+  "status": "failed",
+  "error": "TARGET_INVALID",
+  "resultRef": null
+ },
+ {
+  "category": "直播",
+  "url": "https://www.youtube.com/watch?v=2JpFFfRB9G0",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-9707",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-9707/result.json"
+ },
+ {
+  "category": "直播",
+  "url": "https://www.tiktok.com/live/lifestyle",
+  "platform": "tiktok",
+  "taskId": "tt-post-20261102-131147-p3-a0a7",
+  "status": "failed",
+  "error": "TARGET_INVALID",
+  "resultRef": null
+ },
+ {
+  "category": "直播",
+  "url": "https://www.youtube.com/watch?v=ZJXU7LA8EAI",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-7a9b",
+  "status": "success",
+  "error": "EXTRACT_ERROR",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-7a9b/result.json"
+ },
+ {
+  "category": "直播",
+  "url": "https://www.tiktok.com/live/gaming/Garena_Free_Fire",
+  "platform": "tiktok",
+  "taskId": "tt-post-20261102-131147-p3-e22a",
+  "status": "failed",
+  "error": "TARGET_INVALID",
+  "resultRef": null
+ },
+ {
+  "category": "直播",
+  "url": "https://www.youtube.com/watch?v=XBYgepV02ZE",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-2297",
+  "status": "success",
+  "error": "EXTRACT_ERROR",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-2297/result.json"
+ },
+ {
+  "category": "直播",
+  "url": "https://www.tiktok.com/live/gaming/Fortnite",
+  "platform": "tiktok",
+  "taskId": "tt-post-20261102-131147-p3-0258",
+  "status": "failed",
+  "error": "TARGET_INVALID",
+  "resultRef": null
+ },
+ {
+  "category": "watch",
+  "url": "https://www.facebook.com/watch/?v=1435583065245797",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-cd9d",
+  "status": "failed",
+  "error": "SCRIPT_FAILED",
+  "resultRef": null
+ },
+ {
+  "category": "watch",
+  "url": "https://www.youtube.com/watch?v=Ja50LAEw3QY",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-1eaa",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-1eaa/result.json"
+ },
+ {
+  "category": "watch",
+  "url": "https://www.youtube.com/watch?v=XGxIE1hr0w4",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-bd99",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-bd99/result.json"
+ },
+ {
+  "category": "watch",
+  "url": "https://www.youtube.com/watch?v=DDxh--eS4u4",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-56e5",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-56e5/result.json"
+ },
+ {
+  "category": "watch",
+  "url": "https://www.youtube.com/watch?v=boW53RZdeNg",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-64d1",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-64d1/result.json"
+ },
+ {
+  "category": "watch",
+  "url": "https://www.youtube.com/watch?v=gUgfS1vkMxw",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-5c02",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-5c02/result.json"
+ },
+ {
+  "category": "watch",
+  "url": "https://www.youtube.com/watch?v=RrESvSRNpeo",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-ff29",
+  "status": "success",
+  "error": "EXTRACT_ERROR",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-ff29/result.json"
+ },
+ {
+  "category": "watch",
+  "url": "https://www.youtube.com/watch?v=KWGhxyu5osA",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-5315",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-5315/result.json"
+ },
+ {
+  "category": "watch",
+  "url": "https://www.youtube.com/watch?v=I6fusvLhyMg",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-a2d2",
+  "status": "success",
+  "error": "EXTRACT_ERROR",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-a2d2/result.json"
+ },
+ {
+  "category": "watch",
+  "url": "https://www.youtube.com/watch?v=Bcj8Ux1vAQQ",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-d576",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-d576/result.json"
+ },
+ {
+  "category": "reel",
+  "url": "https://www.facebook.com/reel",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-61d5",
+  "status": "failed",
+  "error": "SCRIPT_FAILED",
+  "resultRef": null
+ },
+ {
+  "category": "reel",
+  "url": "https://www.youtube.com/shorts/XpggrKBK48A",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-bbdd",
+  "status": "success",
+  "error": "EXTRACT_ERROR",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-bbdd/result.json"
+ },
+ {
+  "category": "reel",
+  "url": "https://www.instagram.com/nba/reel/DXicdtaklS4",
+  "platform": "instagram",
+  "taskId": "ig-post-20261102-131147-p3-2d21",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/ig-post-20261102-131147-p3-2d21/result.json"
+ },
+ {
+  "category": "reel",
+  "url": "https://www.facebook.com/reel/1750049146355480",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-11f7",
+  "status": "failed",
+  "error": "SCRIPT_FAILED",
+  "resultRef": null
+ },
+ {
+  "category": "reel",
+  "url": "https://www.youtube.com/shorts/HSvFnBHosdM",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-c889",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-c889/result.json"
+ },
+ {
+  "category": "reel",
+  "url": "https://www.instagram.com/nba/reel/C4zKaNdRT5Y",
+  "platform": "instagram",
+  "taskId": "ig-post-20261102-131147-p3-ea1d",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/ig-post-20261102-131147-p3-ea1d/result.json"
+ },
+ {
+  "category": "reel",
+  "url": "https://www.facebook.com/reel/2335562083857357",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-1eed",
+  "status": "failed",
+  "error": "SCRIPT_FAILED",
+  "resultRef": null
+ },
+ {
+  "category": "reel",
+  "url": "https://www.youtube.com/shorts/V0j5hn4QGG4",
+  "platform": "youtube",
+  "taskId": "yt-post-20261102-131147-p3-6f57",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/yt-post-20261102-131147-p3-6f57/result.json"
+ },
+ {
+  "category": "reel",
+  "url": "https://www.instagram.com/nba/reel/C1ihm2ir54I",
+  "platform": "instagram",
+  "taskId": "ig-post-20261102-131147-p3-7b20",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/ig-post-20261102-131147-p3-7b20/result.json"
+ },
+ {
+  "category": "reel",
+  "url": "https://www.facebook.com/reel/1647268889720791",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-c85e",
+  "status": "failed",
+  "error": "SCRIPT_FAILED",
+  "resultRef": null
+ },
+ {
+  "category": "图片",
+  "url": "https://www.facebook.com/login_alerts/start/?fbid=122147313057346653&s=j&context=Q7DVBAMEAkpVlk5PmZdzxBfHM-hkdPcu59o6yf0L-hp2vOFRCw6LhnAZguVyu0eDWtAudG1fpsqDOQAwMUPJ3zcO1J98qAIJ624DfclZyj0xGETtPNAsSpz5nCDQ_Y0V8FimuB4wC_C7OlG8Af0GQdJRuFpHTttffVe35eO_ki57PLuM8T4OGEsFMXP4SpHaT3vV5fEBE8lSwe_c41-wvBBIJe59E7Yu8_sJgTs5l8E2YRdqK0f6Py60p8EwIxNdXoWGf-Y_wPueQyBaKVwoLitjfrL0vkqyqpYeQiM0PZ60",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-4556",
+  "status": "failed",
+  "error": "SCRIPT_FAILED",
+  "resultRef": null
+ },
+ {
+  "category": "图片",
+  "url": "https://x.com/1104Coralfish/status/2117056218682593631",
+  "platform": "x",
+  "taskId": "x-post-20261102-131147-p3-afdd",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/x-post-20261102-131147-p3-afdd/result.json"
+ },
+ {
+  "category": "图片",
+  "url": "https://www.instagram.com/p/DeWvB_ZD0Bl",
+  "platform": "instagram",
+  "taskId": "ig-post-20261102-131147-p3-7429",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/ig-post-20261102-131147-p3-7429/result.json"
+ },
+ {
+  "category": "图片",
+  "url": "https://www.facebook.com/photo/?fbid=1278763490571550&set=a.244236070690969",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-6424",
+  "status": "failed",
+  "error": "SCRIPT_FAILED",
+  "resultRef": null
+ },
+ {
+  "category": "图片",
+  "url": "https://x.com/BitcoinAlphaX/status/2117047561835987201",
+  "platform": "x",
+  "taskId": "x-post-20261102-131147-p3-b63b",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/x-post-20261102-131147-p3-b63b/result.json"
+ },
+ {
+  "category": "图片",
+  "url": "https://www.instagram.com/p/DfMp7V9DzPb",
+  "platform": "instagram",
+  "taskId": "ig-post-20261102-131147-p3-f5a4",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/ig-post-20261102-131147-p3-f5a4/result.json"
+ },
+ {
+  "category": "图片",
+  "url": "https://www.facebook.com/photo/?fbid=833946016079207&set=pcb.833946132745862",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-18a7",
+  "status": "failed",
+  "error": "SCRIPT_FAILED",
+  "resultRef": null
+ },
+ {
+  "category": "图片",
+  "url": "https://x.com/ATEEZofficial/status/2116908459497238845",
+  "platform": "x",
+  "taskId": "x-post-20261102-131147-p3-74bb",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/x-post-20261102-131147-p3-74bb/result.json"
+ },
+ {
+  "category": "图片",
+  "url": "https://www.instagram.com/p/DfJpBokkWDQ",
+  "platform": "instagram",
+  "taskId": "ig-post-20261102-131147-p3-6820",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/ig-post-20261102-131147-p3-6820/result.json"
+ },
+ {
+  "category": "图片",
+  "url": "https://www.facebook.com/photo/?fbid=833946029412539&set=pcb.833946132745862",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-82a3",
+  "status": "failed",
+  "error": "SCRIPT_FAILED",
+  "resultRef": null
+ },
+ {
+  "category": "纯文本",
+  "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid01TrbtSh7pMxCVUYc1UUJks3aZKeuGpaopf61qycf3FdM4HpUS47SJ18Xs1kC9ws5l&id=61587518349799",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-b897",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-post-20261102-131147-p3-b897/result.json"
+ },
+ {
+  "category": "纯文本",
+  "url": "https://www.facebook.com/luyao.wang.91964/posts/pfbid08gZsZUM3Bo5A1x6dzqGP4t4eGhcJeDVrBT3aovKfoAHUNY1e2iNrjHpgSuedX7e7l",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-473a",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-post-20261102-131147-p3-473a/result.json"
+ },
+ {
+  "category": "纯文本",
+  "url": "https://x.com/elonmusk/status/2116875604889112772",
+  "platform": "x",
+  "taskId": "x-post-20261102-131147-p3-9b9b",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/x-post-20261102-131147-p3-9b9b/result.json"
+ },
+ {
+  "category": "纯文本",
+  "url": "https://www.threads.com/@hsieh_fuyuan/post/DfJibOyGqdj",
+  "platform": "threads",
+  "taskId": "th-post-20261102-131147-p3-d462",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/th-post-20261102-131147-p3-d462/result.json"
+ },
+ {
+  "category": "纯文本",
+  "url": "https://www.reddit.com/r/sociallycharismatic/comments/1xl69lw/i_sat_alone_at_a_coffee_shop_every_saturday_for_2",
+  "platform": "reddit",
+  "taskId": "rd-post-20261102-131147-p3-a12e",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/rd-post-20261102-131147-p3-a12e/result.json"
+ },
+ {
+  "category": "纯文本",
+  "url": "https://x.com/Cipher_Revolt/status/2117086209097031994",
+  "platform": "x",
+  "taskId": "x-post-20261102-131147-p3-cbb1",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/x-post-20261102-131147-p3-cbb1/result.json"
+ },
+ {
+  "category": "纯文本",
+  "url": "https://www.threads.com/@jingxin_kevin/post/DfMAnpfE-02",
+  "platform": "threads",
+  "taskId": "th-post-20261102-131147-p3-0058",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/th-post-20261102-131147-p3-0058/result.json"
+ },
+ {
+  "category": "纯文本",
+  "url": "https://www.reddit.com/r/BoyDinnerDiaries/comments/1xlgxjn/she_lost_her_engagement_ring_and_i_dont_have_a",
+  "platform": "reddit",
+  "taskId": "rd-post-20261102-131147-p3-ca58",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/rd-post-20261102-131147-p3-ca58/result.json"
+ },
+ {
+  "category": "纯文本",
+  "url": "https://x.com/LinkXinhX/status/2117086208962785520",
+  "platform": "x",
+  "taskId": "x-post-20261102-131147-p3-32d5",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/x-post-20261102-131147-p3-32d5/result.json"
+ },
+ {
+  "category": "纯文本",
+  "url": "https://www.threads.com/@mama86856757/post/DfMaFXyo9ue",
+  "platform": "threads",
+  "taskId": "th-post-20261102-131147-p3-27bc",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/th-post-20261102-131147-p3-27bc/result.json"
+ },
+ {
+  "category": "个人主页",
+  "url": "https://www.facebook.com/profile.php?id=100074960471024",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-18d0",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-18d0/result.json"
+ },
+ {
+  "category": "个人主页",
+  "url": "https://www.facebook.com/profile.php?id=100083451366495",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-1f88",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-1f88/result.json"
+ },
+ {
+  "category": "个人主页",
+  "url": "https://www.facebook.com/profile.php?id=100083914474052",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-375e",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-375e/result.json"
+ },
+ {
+  "category": "个人主页",
+  "url": "https://www.facebook.com/profile.php?id=61590527948307",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-ad5f",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-ad5f/result.json"
+ },
+ {
+  "category": "个人主页",
+  "url": "https://www.facebook.com/profile.php?id=100089798877681",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-ff9e",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-ff9e/result.json"
+ },
+ {
+  "category": "个人主页",
+  "url": "https://www.facebook.com/profile.php?id=61582524346503",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-2f8d",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-2f8d/result.json"
+ },
+ {
+  "category": "个人主页",
+  "url": "https://www.facebook.com/profile.php?id=61594103224199",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-f2b5",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-f2b5/result.json"
+ },
+ {
+  "category": "个人主页",
+  "url": "https://www.facebook.com/profile.php?id=61588389973327",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-c872",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-c872/result.json"
+ },
+ {
+  "category": "个人主页",
+  "url": "https://www.facebook.com/profile.php?id=61594818947260",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-ec5a",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-ec5a/result.json"
+ },
+ {
+  "category": "个人主页",
+  "url": "https://www.facebook.com/profile.php?id=61576516599191",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-c060",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-c060/result.json"
+ },
+ {
+  "category": "个人账号",
+  "url": "https://www.facebook.com/luyao.wang.91964/",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-7720",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-7720/result.json"
+ },
+ {
+  "category": "个人账号",
+  "url": "https://www.facebook.com/zuck/",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-99d8",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-99d8/result.json"
+ },
+ {
+  "category": "个人账号",
+  "url": "https://x.com/home",
+  "platform": "x",
+  "taskId": "x-acct-20261102-131147-p3-ef0b",
+  "status": "failed",
+  "error": "LOGIN_REQUIRED",
+  "resultRef": null
+ },
+ {
+  "category": "个人账号",
+  "url": "https://www.youtube.com/@laozhou77",
+  "platform": "youtube",
+  "taskId": "yt-acct-20261102-131147-p3-3d66",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/yt-acct-20261102-131147-p3-3d66/result.json"
+ },
+ {
+  "category": "个人账号",
+  "url": "https://www.threads.com/@aloofhyena940r7",
+  "platform": "threads",
+  "taskId": "th-acct-20261102-131147-p3-f4aa",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/th-acct-20261102-131147-p3-f4aa/result.json"
+ },
+ {
+  "category": "个人账号",
+  "url": "https://www.instagram.com/reels",
+  "platform": "instagram",
+  "taskId": "ig-acct-20261102-131147-p3-ed85",
+  "status": "failed",
+  "error": "SCRIPT_FAILED",
+  "resultRef": null
+ },
+ {
+  "category": "个人账号",
+  "url": "https://x.com/explore",
+  "platform": "x",
+  "taskId": "x-acct-20261102-131147-p3-cb5a",
+  "status": "failed",
+  "error": "LOGIN_REQUIRED",
+  "resultRef": null
+ },
+ {
+  "category": "个人账号",
+  "url": "https://www.youtube.com/@BBC",
+  "platform": "youtube",
+  "taskId": "yt-acct-20261102-131147-p3-b84c",
+  "status": "success",
+  "error": "EXTRACT_ERROR",
+  "resultRef": "data/raw/yt-acct-20261102-131147-p3-b84c/result.json"
+ },
+ {
+  "category": "个人账号",
+  "url": "https://www.threads.com/@hsieh_fuyuan",
+  "platform": "threads",
+  "taskId": "th-acct-20261102-131147-p3-b65a",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/th-acct-20261102-131147-p3-b65a/result.json"
+ },
+ {
+  "category": "个人账号",
+  "url": "https://www.instagram.com/aloofhyena940r7",
+  "platform": "instagram",
+  "taskId": "ig-acct-20261102-131147-p3-a4f4",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/ig-acct-20261102-131147-p3-a4f4/result.json"
+ },
+ {
+  "category": "公共主页",
+  "url": "https://www.facebook.com/reel",
+  "platform": "facebook",
+  "taskId": "fb-post-20261102-131147-p3-61d5",
+  "status": "failed",
+  "error": "SCRIPT_FAILED",
+  "resultRef": null
+ },
+ {
+  "category": "公共主页",
+  "url": "https://www.facebook.com/friends",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-664c",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-664c/result.json"
+ },
+ {
+  "category": "公共主页",
+  "url": "https://www.facebook.com/marketplace",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-2af8",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-2af8/result.json"
+ },
+ {
+  "category": "公共主页",
+  "url": "https://www.facebook.com/groups",
+  "platform": "facebook",
+  "taskId": "fb-grp-20261102-131147-p3-37c2",
+  "status": "failed",
+  "error": "ENV_NETWORK_UNREACHABLE",
+  "resultRef": null
+ },
+ {
+  "category": "公共主页",
+  "url": "https://www.facebook.com/nba",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-075829-p3-1ce0",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-075829-p3-1ce0/result.json"
+ },
+ {
+  "category": "公共主页",
+  "url": "https://www.facebook.com/NASA",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-9df7",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-9df7/result.json"
+ },
+ {
+  "category": "公共主页",
+  "url": "https://www.facebook.com/CNN",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-cdee",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-cdee/result.json"
+ },
+ {
+  "category": "公共主页",
+  "url": "https://www.facebook.com/BBCNews",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-fb9c",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-fb9c/result.json"
+ },
+ {
+  "category": "公共主页",
+  "url": "https://www.facebook.com/espn",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-0eac",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-0eac/result.json"
+ },
+ {
+  "category": "公共主页",
+  "url": "https://www.facebook.com/nfl",
+  "platform": "facebook",
+  "taskId": "fb-acct-20261102-131147-p3-3627",
+  "status": "success",
+  "error": "",
+  "resultRef": "data/raw/fb-acct-20261102-131147-p3-3627/result.json"
+ },
+ {
+  "category": "群组",
+  "url": "https://www.facebook.com/groups",
+  "platform": "facebook",
+  "taskId": "fb-grp-20261102-131147-p3-37c2",
+  "status": "failed",
+  "error": "ENV_NETWORK_UNREACHABLE",
+  "resultRef": null
+ },
+ {
+  "category": "群组",
+  "url": "https://www.reddit.com/r/nba",
+  "platform": "reddit",
+  "taskId": "rd-grp-20261102-131147-p3-d289",
+  "status": "failed",
+  "error": "ENGINE_ERROR",
+  "resultRef": null
+ },
+ {
+  "category": "群组",
+  "url": "https://www.facebook.com/search/groups",
+  "platform": "facebook",
+  "taskId": "fb-grp-20261102-131147-p3-1152",
+  "status": "failed",
+  "error": "ENV_NETWORK_UNREACHABLE",
+  "resultRef": null
+ },
+ {
+  "category": "群组",
+  "url": "https://www.reddit.com/r/mildlyinteresting",
+  "platform": "reddit",
+  "taskId": "rd-grp-20261102-131147-p3-e331",
+  "status": "failed",
+  "error": "ENGINE_ERROR",
+  "resultRef": null
+ },
+ {
+  "category": "群组",
+  "url": "https://www.facebook.com/groups/SLnature",
+  "platform": "facebook",
+  "taskId": "fb-grp-20261102-131147-p3-5f91",
+  "status": "failed",
+  "error": "ENV_NETWORK_UNREACHABLE",
+  "resultRef": null
+ },
+ {
+  "category": "群组",
+  "url": "https://www.reddit.com/r/AskReddit",
+  "platform": "reddit",
+  "taskId": "rd-grp-20261102-131147-p3-35d8",
+  "status": "failed",
+  "error": "ENGINE_ERROR",
+  "resultRef": null
+ },
+ {
+  "category": "群组",
+  "url": "https://www.facebook.com/groups/1772996763015846",
+  "platform": "facebook",
+  "taskId": "fb-grp-20261102-131147-p3-3518",
+  "status": "failed",
+  "error": "ENV_NETWORK_UNREACHABLE",
+  "resultRef": null
+ },
+ {
+  "category": "群组",
+  "url": "https://www.reddit.com/r/lakers",
+  "platform": "reddit",
+  "taskId": "rd-grp-20261102-131147-p3-e724",
+  "status": "failed",
+  "error": "ENGINE_ERROR",
+  "resultRef": null
+ },
+ {
+  "category": "群组",
+  "url": "https://www.facebook.com/groups/2938341839818974",
+  "platform": "facebook",
+  "taskId": "fb-grp-20261102-131147-p3-f311",
+  "status": "failed",
+  "error": "NO_RESULT_FILE",
+  "resultRef": null
+ },
+ {
+  "category": "群组",
+  "url": "https://www.reddit.com/r/generativeAI",
+  "platform": "reddit",
+  "taskId": "rd-grp-20261102-131147-p3-d120",
+  "status": "failed",
+  "error": "ENGINE_ERROR",
+  "resultRef": null
+ }
+]
